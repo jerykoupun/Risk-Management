@@ -1,4 +1,4 @@
-// Core Data Types
+// Tipe Data Inti
 export interface Asset {
   id: number;
   name: string;
@@ -6,7 +6,7 @@ export interface Asset {
   type: 'Tangible' | 'Intangible';
   unit_price: number;
   quantity: number;
-  total_value: number; // auto-calculated
+  total_value: number; // dihitung otomatis
 }
 
 export interface Vulnerability {
@@ -30,23 +30,23 @@ export interface Control {
   status: 'Active' | 'Pending' | 'Inactive';
 }
 
-// Pivot Tables
+// Tabel Pivot
 export interface AssetVulnerability {
   asset_id: number;
   vulnerability_id: number;
-  impact_scale: 0 | 1 | 2 | 3; // 0=Not Relevant, 1=Low, 2=Medium, 3=High
+  impact_scale: 0 | 1 | 2 | 3; // 0=Tidak Relevan, 1=Rendah, 2=Sedang, 3=Tinggi
 }
 
 export interface VulnerabilityThreat {
   vulnerability_id: number;
   threat_id: number;
-  likelihood_scale: 0 | 1 | 2 | 3; // 0=Not Relevant, 1=Low, 2=Medium, 3=High
+  likelihood_scale: 0 | 1 | 2 | 3; // 0=Tidak Relevan, 1=Rendah, 2=Sedang, 3=Tinggi
 }
 
 export interface ThreatControl {
   threat_id: number;
   control_id: number;
-  mitigation_scale?: 0 | 1 | 2 | 3; // 0=Not Relevant, 1=Low, 2=Medium, 3=High
+  mitigation_scale?: 0 | 1 | 2 | 3; // 0=Tidak Relevan, 1=Rendah, 2=Sedang, 3=Tinggi
 }
 
 export interface MaintenanceSchedule {
@@ -86,7 +86,7 @@ export interface AuditLog {
   timestamp: string;
 }
 
-// Risk Calculation
+// Perhitungan Risiko
 export interface RiskScore {
   asset_id: number;
   asset_name: string;
@@ -94,11 +94,11 @@ export interface RiskScore {
   threat_id: number;
   likelihood: 1 | 2 | 3;
   impact: 1 | 2 | 3;
-  risk_score: number; // likelihood × impact
+  risk_score: number; // kemungkinan × dampak
   risk_level: 'Low' | 'Medium' | 'High';
 }
 
-// User & Auth
+// Pengguna & Autentikasi
 export type UserRole = 'admin' | 'technician';
 
 export interface User {

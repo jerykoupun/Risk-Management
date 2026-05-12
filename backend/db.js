@@ -13,7 +13,7 @@ const pool = mysql.createPool({
   charset:            'utf8mb4',
 });
 
-// Test connection on startup
+// Uji koneksi saat awal berjalan
 pool.getConnection()
   .then((conn) => {
     console.log('✅ MySQL connected:', process.env.DB_NAME || 'siladen_risk_db');

@@ -1,7 +1,7 @@
 /**
- * API Client — Siladen Risk Dashboard
+ * Klien API — Siladen Risk Dashboard
  * Semua panggilan ke backend Express + MySQL.
- * Base URL dikonfigurasi via VITE_API_URL di .env (default: http://localhost:3001)
+ * URL dasar dikonfigurasi via VITE_API_URL di .env (bawaan: http://localhost:3001)
  */
 
 import type {
@@ -19,7 +19,7 @@ import type {
   TechnicianOption,
 } from '../types';
 
-// ─── Config ───────────────────────────────────────────────────────────────────
+// ─── Konfigurasi ──────────────────────────────────────────────────────────────
 
 export const API_BASE =
   (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_API_URL) ||
@@ -82,7 +82,7 @@ async function request<T>(
   }
 }
 
-// ─── Health ───────────────────────────────────────────────────────────────────
+// ─── Kesehatan Layanan ────────────────────────────────────────────────────────
 
 export async function checkHealth(): Promise<boolean> {
   try {
@@ -107,7 +107,7 @@ export const authApi = {
   me: () => request<{ user: User }>('/api/auth/me'),
 };
 
-// ─── Assets ───────────────────────────────────────────────────────────────────
+// ─── Aset ─────────────────────────────────────────────────────────────────────
 
 export const assetsApi = {
   getAll: async () => {
@@ -122,7 +122,7 @@ export const assetsApi = {
     request<{ success: boolean }>(`/api/assets/${id}`, { method: 'DELETE' }),
 };
 
-// ─── Vulnerabilities ──────────────────────────────────────────────────────────
+// ─── Kerentanan ───────────────────────────────────────────────────────────────
 
 export const vulnerabilitiesApi = {
   getAll: () => request<Vulnerability[]>('/api/vulnerabilities'),
@@ -134,7 +134,7 @@ export const vulnerabilitiesApi = {
     request<{ success: boolean }>(`/api/vulnerabilities/${id}`, { method: 'DELETE' }),
 };
 
-// ─── Threats ──────────────────────────────────────────────────────────────────
+// ─── Ancaman ──────────────────────────────────────────────────────────────────
 
 export const threatsApi = {
   getAll: () => request<Threat[]>('/api/threats'),
@@ -146,7 +146,7 @@ export const threatsApi = {
     request<{ success: boolean }>(`/api/threats/${id}`, { method: 'DELETE' }),
 };
 
-// ─── Controls ─────────────────────────────────────────────────────────────────
+// ─── Kontrol ──────────────────────────────────────────────────────────────────
 
 export const controlsApi = {
   getAll: () => request<Control[]>('/api/controls'),
@@ -158,10 +158,10 @@ export const controlsApi = {
     request<{ success: boolean }>(`/api/controls/${id}`, { method: 'DELETE' }),
 };
 
-// ─── Mappings ─────────────────────────────────────────────────────────────────
+// ─── Pemetaan ─────────────────────────────────────────────────────────────────
 
 export const mappingsApi = {
-  // Asset-Vulnerability
+  // Aset-Kerentanan
   getAssetVulnerabilities: () =>
     request<AssetVulnerability[]>('/api/mappings/asset-vulnerabilities'),
   addAssetVulnerability: (data: AssetVulnerability) =>
@@ -173,7 +173,7 @@ export const mappingsApi = {
       method: 'DELETE',
     }),
 
-  // Vulnerability-Threat
+  // Kerentanan-Ancaman
   getVulnerabilityThreats: () =>
     request<VulnerabilityThreat[]>('/api/mappings/vulnerability-threats'),
   addVulnerabilityThreat: (data: VulnerabilityThreat) =>
@@ -185,7 +185,7 @@ export const mappingsApi = {
       method: 'DELETE',
     }),
 
-  // Threat-Control
+  // Ancaman-Kontrol
   getThreatControls: () =>
     request<ThreatControl[]>('/api/mappings/threat-controls'),
   addThreatControl: (data: ThreatControl) =>
@@ -198,7 +198,7 @@ export const mappingsApi = {
     }),
 };
 
-// ─── Maintenance ──────────────────────────────────────────────────────────────
+// ─── Pemeliharaan ─────────────────────────────────────────────────────────────
 
 export const maintenanceApi = {
   getAll: () => request<MaintenanceSchedule[]>('/api/maintenance'),
@@ -225,13 +225,13 @@ export const maintenanceApi = {
     }),
 };
 
-// ─── Users (admin: daftar teknisi untuk penugasan) ────────────────────────────
+// ─── Pengguna (admin: daftar teknisi untuk penugasan) ─────────────────────────
 
 export const usersApi = {
   getTechnicians: () => request<TechnicianOption[]>('/api/users/technicians'),
 };
 
-// ─── Audit Logs ───────────────────────────────────────────────────────────────
+// ─── Log Audit ────────────────────────────────────────────────────────────────
 
 export const auditApi = {
   getAll: (limit = 200) => request<AuditLog[]>(`/api/audit-logs?limit=${limit}`),

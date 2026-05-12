@@ -100,7 +100,7 @@ export const AssetInventory: React.FC = () => {
         <p className="text-gray-600 mt-1">Manage all resort engineering assets</p>
       </div>
 
-      {/* Controls */}
+      {/* Kontrol */}
       <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
         <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
           <div className="relative flex-1 w-full">
@@ -209,7 +209,7 @@ export const AssetInventory: React.FC = () => {
         </div>
       </div>
 
-      {/* Assets Table */}
+      {/* Tabel Aset */}
       <div className="bg-white rounded-lg shadow-lg overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">

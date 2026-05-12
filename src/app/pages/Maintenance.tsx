@@ -15,7 +15,7 @@ import type { MaintenanceSchedule, MaintenanceEvidence, TechnicianOption, User }
 import { usersApi, maintenanceApi, API_BASE } from '../services/api';
 import { todayYMD, parseYMD, effectiveStatus, formatMaintenanceDate } from '../utils/maintenanceCalendar';
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
+// ─── Fungsi Bantu ─────────────────────────────────────────────────────────────
 
 const daysDiff = (dateStr: string): number => {
   const d = parseYMD(dateStr);
@@ -52,7 +52,7 @@ const STATUS_ICON: Record<string, React.ReactNode> = {
   Completed: <CheckCircle className="w-3.5 h-3.5" />,
 };
 
-// ─── Form State ───────────────────────────────────────────────────────────────
+// ─── Keadaan Form ─────────────────────────────────────────────────────────────
 
 interface FormState {
   asset_id: string;
@@ -61,7 +61,7 @@ interface FormState {
   priority: 'Low' | 'Medium' | 'High';
   /** ID teknisi dari API (string untuk Select) */
   assigned_to_user_id: string;
-  /** Mode offline / fallback nama */
+  /** Mode offline / nama cadangan */
   assigned_to: string;
 }
 
@@ -74,7 +74,7 @@ const EMPTY_FORM: FormState = {
   assigned_to: '',
 };
 
-// ─── Urgency Badge ────────────────────────────────────────────────────────────
+// ─── Badge Urgensi ────────────────────────────────────────────────────────────
 
 const UrgencyBadge: React.FC<{ schedule: MaintenanceSchedule }> = ({ schedule }) => {
   if (schedule.status === 'Completed') {
@@ -97,7 +97,7 @@ const UrgencyBadge: React.FC<{ schedule: MaintenanceSchedule }> = ({ schedule })
   return <span className="text-xs text-gray-500">{diff} hari lagi</span>;
 };
 
-// ─── Schedule Form Dialog ─────────────────────────────────────────────────────
+// ─── Dialog Form Jadwal ───────────────────────────────────────────────────────
 
 const ScheduleFormDialog: React.FC<{
   open: boolean;
@@ -130,7 +130,7 @@ const ScheduleFormDialog: React.FC<{
         </DialogHeader>
 
         <div className="space-y-4 py-2">
-          {/* Asset */}
+          {/* Aset */}
           <div>
             <label className="block text-xs font-semibold text-gray-600 mb-1">
               Aset <span className="text-red-500">*</span>
@@ -149,7 +149,7 @@ const ScheduleFormDialog: React.FC<{
             </Select>
           </div>
 
-          {/* Date */}
+          {/* Tanggal */}
           <div>
             <label className="block text-xs font-semibold text-gray-600 mb-1">
               Tanggal Jadwal <span className="text-red-500">*</span>
@@ -162,7 +162,7 @@ const ScheduleFormDialog: React.FC<{
             />
           </div>
 
-          {/* Priority */}
+          {/* Prioritas */}
           <div>
             <label className="block text-xs font-semibold text-gray-600 mb-1">Prioritas</label>
             <Select value={form.priority} onValueChange={(v) => set('priority', v)}>
@@ -177,7 +177,7 @@ const ScheduleFormDialog: React.FC<{
             </Select>
           </div>
 
-          {/* Assigned To */}
+          {/* Ditugaskan Kepada */}
           <div>
             <label className="block text-xs font-semibold text-gray-600 mb-1">Ditugaskan kepada</label>
             {technicians.length > 0 ? (
@@ -220,7 +220,7 @@ const ScheduleFormDialog: React.FC<{
             <p className="text-[10px] text-gray-400 mt-1">Penugasan resmi memakai akun teknisi di database.</p>
           </div>
 
-          {/* Notes */}
+          {/* Catatan */}
           <div>
             <label className="block text-xs font-semibold text-gray-600 mb-1">
               Catatan Pekerjaan <span className="text-red-500">*</span>
@@ -250,7 +250,7 @@ const ScheduleFormDialog: React.FC<{
   );
 };
 
-// ─── Complete Dialog ──────────────────────────────────────────────────────────
+// ─── Dialog Penyelesaian ──────────────────────────────────────────────────────
 
 const CompleteDialog: React.FC<{
   open: boolean;
@@ -336,7 +336,7 @@ const CompleteDialog: React.FC<{
   );
 };
 
-// ─── Evidence (foto bukti) ───────────────────────────────────────────────────
+// ─── Bukti (foto bukti) ───────────────────────────────────────────────────────
 
 const EvidenceDialog: React.FC<{
   open: boolean;
@@ -472,7 +472,7 @@ const EvidenceDialog: React.FC<{
   );
 };
 
-// ─── Delete Dialog ────────────────────────────────────────────────────────────
+// ─── Dialog Hapus ─────────────────────────────────────────────────────────────
 
 const DeleteDialog: React.FC<{
   open: boolean;
@@ -501,7 +501,7 @@ const DeleteDialog: React.FC<{
   </Dialog>
 );
 
-// ─── Main Component ───────────────────────────────────────────────────────────
+// ─── Komponen Utama ───────────────────────────────────────────────────────────
 
 export const Maintenance: React.FC = () => {
   const {
@@ -526,20 +526,20 @@ export const Maintenance: React.FC = () => {
     usersApi.getTechnicians().then(setTechnicians).catch(() => setTechnicians([]));
   }, [connectionMode, isAdmin]);
 
-  // ── Filter state ──────────────────────────────────────────────────────────
+  // ── Keadaan filter ────────────────────────────────────────────────────────
   const [filterStatus, setFilterStatus] = useState<'All' | 'Pending' | 'Overdue' | 'Completed'>('All');
   const [filterPriority, setFilterPriority] = useState<'All' | 'High' | 'Medium' | 'Low'>('All');
   const [filterCategory, setFilterCategory] = useState<string>('All');
   const [search, setSearch] = useState('');
 
-  // ── Dialog state ──────────────────────────────────────────────────────────
+  // ── Keadaan dialog ────────────────────────────────────────────────────────
   const [addOpen, setAddOpen] = useState(false);
   const [editTarget, setEditTarget] = useState<MaintenanceSchedule | null>(null);
   const [completeTarget, setCompleteTarget] = useState<MaintenanceSchedule | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<MaintenanceSchedule | null>(null);
   const [showFilters, setShowFilters] = useState(false);
 
-  // ── Derived data ──────────────────────────────────────────────────────────
+  // ── Data turunan ──────────────────────────────────────────────────────────
   const categories = useMemo(
     () => ['All', ...Array.from(new Set(assets.map((a) => a.category)))],
     [assets]
@@ -573,7 +573,7 @@ export const Maintenance: React.FC = () => {
     });
   }, [enriched, filterStatus, filterPriority, filterCategory, search]);
 
-  // Sorted: Overdue first, then Pending by date, then Completed
+  // Diurutkan: Overdue terlebih dahulu, lalu Pending berdasarkan tanggal, lalu Completed
   const sorted = useMemo(() => {
     const order = { Overdue: 0, Pending: 1, Completed: 2 };
     return [...filtered].sort((a, b) => {
@@ -583,7 +583,7 @@ export const Maintenance: React.FC = () => {
     });
   }, [filtered]);
 
-  // Stats
+  // Statistik
   const stats = useMemo(() => ({
     total: maintenanceSchedules.length,
     pending: maintenanceSchedules.filter((ms) => effectiveStatus(ms) === 'Pending').length,
@@ -592,7 +592,7 @@ export const Maintenance: React.FC = () => {
     highPriority: maintenanceSchedules.filter((ms) => ms.priority === 'High' && effectiveStatus(ms) !== 'Completed').length,
   }), [maintenanceSchedules]);
 
-  // ── Handlers ──────────────────────────────────────────────────────────────
+  // ── Handler ───────────────────────────────────────────────────────────────
   const handleAdd = (form: FormState) => {
     const asset = assets.find((a) => a.id === Number(form.asset_id));
     const schedDate = form.scheduled_date;
@@ -669,11 +669,11 @@ export const Maintenance: React.FC = () => {
     addAuditLog(user?.name ?? 'User', `Deleted maintenance schedule for: ${asset?.name}`);
   };
 
-  // ── Render ─────────────────────────────────────────────────────────────────
+  // ── Tampilan ──────────────────────────────────────────────────────────────
   return (
     <div className="space-y-5">
 
-      {/* ── Header ── */}
+      {/* ── Bagian Kepala ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Maintenance Schedule</h1>
@@ -691,7 +691,7 @@ export const Maintenance: React.FC = () => {
         )}
       </div>
 
-      {/* ── Summary Cards ── */}
+      {/* ── Kartu Ringkasan ── */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {[
           { label: 'Total Jadwal', value: stats.total, icon: <CalendarDays className="w-5 h-5" />, cls: 'bg-gray-50 border-gray-200 text-gray-700', num: 'text-gray-900' },
@@ -710,9 +710,9 @@ export const Maintenance: React.FC = () => {
         ))}
       </div>
 
-      {/* ── Filter Bar ── */}
+      {/* ── Bilah Filter ── */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm">
-        {/* Status tabs */}
+        {/* Tab status */}
         <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-gray-100">
           <div className="flex gap-1 flex-wrap">
             {(['All', 'Pending', 'Overdue', 'Completed'] as const).map((s) => {
@@ -751,7 +751,7 @@ export const Maintenance: React.FC = () => {
           </button>
         </div>
 
-        {/* Advanced filters */}
+        {/* Filter lanjutan */}
         {showFilters && (
           <div className="px-4 py-3 flex flex-wrap gap-3 items-end border-b border-gray-100 bg-gray-50">
             <div>
@@ -786,7 +786,7 @@ export const Maintenance: React.FC = () => {
           </div>
         )}
 
-        {/* Search */}
+        {/* Pencarian */}
         <div className="px-4 py-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -804,7 +804,7 @@ export const Maintenance: React.FC = () => {
           </div>
         </div>
 
-        {/* ── Schedule Table ── */}
+        {/* ── Tabel Jadwal ── */}
         <div className="overflow-x-auto">
           {sorted.length === 0 ? (
             <div className="text-center py-14 text-gray-400">
@@ -845,13 +845,13 @@ export const Maintenance: React.FC = () => {
                     key={ms.id}
                     className={`hover:bg-gray-50 transition-colors ${ms.displayStatus === 'Overdue' ? 'bg-red-50/40' : ''}`}
                   >
-                    {/* Asset */}
+                    {/* Aset */}
                     <td className="px-4 py-3">
                       <p className="font-semibold text-gray-900 whitespace-nowrap">{ms.asset?.name ?? '—'}</p>
                       <p className="text-xs text-gray-400 mt-0.5">{ms.asset?.category}</p>
                     </td>
 
-                    {/* Date & Urgency */}
+                    {/* Tanggal & Urgensi */}
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1.5 text-gray-700 whitespace-nowrap">
                         <CalendarDays className="w-3.5 h-3.5 text-gray-400" />
@@ -862,7 +862,7 @@ export const Maintenance: React.FC = () => {
                       </div>
                     </td>
 
-                    {/* Priority */}
+                    {/* Prioritas */}
                     <td className="px-4 py-3">
                       {ms.priority ? (
                         <span className={`inline-flex items-center gap-1 text-xs px-2 py-1 rounded-full font-medium ${PRIORITY_CLS[ms.priority]}`}>
@@ -874,7 +874,7 @@ export const Maintenance: React.FC = () => {
                       )}
                     </td>
 
-                    {/* Technician */}
+                    {/* Teknisi */}
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1.5 text-gray-700 text-xs whitespace-nowrap">
                         <UserIcon className="w-3.5 h-3.5 text-gray-400" />
@@ -882,7 +882,7 @@ export const Maintenance: React.FC = () => {
                       </div>
                     </td>
 
-                    {/* Notes */}
+                    {/* Catatan */}
                     <td className="px-4 py-3 max-w-[200px]">
                       <p className="text-xs text-gray-700 line-clamp-2">{ms.notes}</p>
                       {ms.completion_notes && (
@@ -900,7 +900,7 @@ export const Maintenance: React.FC = () => {
                       </span>
                     </td>
 
-                    {/* Actions */}
+                    {/* Aksi */}
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-center gap-1">
                         {connectionMode === 'api' && (isAdmin || isMaintenanceAssignee(ms, user)) && (
@@ -953,7 +953,7 @@ export const Maintenance: React.FC = () => {
           )}
         </div>
 
-        {/* Row count */}
+        {/* Jumlah baris */}
         <div className="px-4 py-2 border-t border-gray-100 bg-gray-50 rounded-b-xl">
           <p className="text-xs text-gray-400">
             Menampilkan {sorted.length} dari {maintenanceSchedules.length} jadwal
@@ -961,7 +961,7 @@ export const Maintenance: React.FC = () => {
         </div>
       </div>
 
-      {/* ── Upcoming Timeline ── */}
+      {/* ── Linimasa Mendatang ── */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
         <h2 className="font-semibold text-gray-800 mb-4 flex items-center gap-2">
           <CalendarDays className="w-5 h-5 text-blue-600" />
@@ -983,19 +983,19 @@ export const Maintenance: React.FC = () => {
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-lg border text-sm
                     ${isOvrd ? 'bg-red-50 border-red-200' : isToday ? 'bg-orange-50 border-orange-200' : isSoon ? 'bg-yellow-50 border-yellow-200' : 'bg-gray-50 border-gray-200'}`}
                 >
-                  {/* Date block */}
+                  {/* Blok tanggal */}
                   <div className={`text-center min-w-[44px] rounded-md px-1 py-0.5 text-xs font-bold
                     ${isOvrd ? 'bg-red-200 text-red-800' : isToday ? 'bg-orange-200 text-orange-800' : isSoon ? 'bg-yellow-200 text-yellow-800' : 'bg-gray-200 text-gray-700'}`}
                   >
                     {isOvrd ? `${Math.abs(diff)}d` : isToday ? 'HARI\nINI' : `${diff}d`}
                   </div>
-                  {/* Content */}
+                  {/* Konten */}
                   <div className="flex-1 min-w-0">
                     <span className="font-medium text-gray-900">{ms.asset?.name}</span>
                     <span className="text-gray-400 mx-2">·</span>
                     <span className="text-gray-600 text-xs truncate">{ms.notes}</span>
                   </div>
-                  {/* Meta */}
+                  {/* Metadata */}
                   <div className="flex items-center gap-2 shrink-0">
                     {ms.priority && (
                       <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${PRIORITY_CLS[ms.priority]}`}>
@@ -1018,7 +1018,7 @@ export const Maintenance: React.FC = () => {
         </div>
       </div>
 
-      {/* ── Dialogs ── */}
+      {/* ── Dialog ── */}
       <ScheduleFormDialog
         open={addOpen}
         onClose={() => setAddOpen(false)}

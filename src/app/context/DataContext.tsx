@@ -1,15 +1,15 @@
 /**
- * DataContext — Hybrid Mode (v2 — fixed)
+ * DataContext — Mode Hybrid (v2 — diperbaiki)
  * ────────────────────────────────────────
  * ● Backend aktif  → SEMUA data baca/tulis ke MySQL via REST API
  *                    localStorage TIDAK digunakan (menghindari stale data)
- * ● Backend mati   → fallback ke localStorage dengan data awal dari mockData
+ * ● Backend mati   → cadangan ke localStorage dengan data awal dari mockData
  *
  * Perbaikan dari v1:
  *  1. API mode TIDAK lagi menulis ke localStorage (mencegah snapshot basi)
- *  2. `isLoadingData` state — UI menunggu data API sebelum render
+ *  2. Keadaan `isLoadingData` — UI menunggu data API sebelum ditampilkan
  *  3. `resetAllData()` memanggil POST /api/reset saat mode API
- *  4. Pemisahan jelas antara `apiState` vs `localState`
+ *  4. Pemisahan jelas antara `apiState` dan `localState`
  */
 import React, {
   createContext,
@@ -54,7 +54,7 @@ import {
 } from '../services/api';
 import { useAuth } from './AuthContext';
 
-// ─── localStorage helpers (dipakai HANYA saat offline) ───────────────────────
+// ─── Fungsi bantu localStorage (dipakai HANYA saat offline) ──────────────────
 
 const LS_VERSION = 'siladen_v1';
 const lsKey = (name: string) => `${LS_VERSION}_${name}`;
@@ -67,7 +67,7 @@ function lsLoad<T>(key: string, fallback: T): T {
 }
 
 function lsSave<T>(key: string, value: T): void {
-  try { localStorage.setItem(lsKey(key), JSON.stringify(value)); } catch { /* ignore */ }
+  try { localStorage.setItem(lsKey(key), JSON.stringify(value)); } catch { /* abaikan */ }
 }
 
 // Hook khusus offline — menulis ke localStorage setiap perubahan
@@ -86,13 +86,13 @@ function useLocalState<T>(key: string, defaultValue: T) {
   return [state, setState] as const;
 }
 
-// ─── Context type ─────────────────────────────────────────────────────────────
+// ─── Tipe Konteks ─────────────────────────────────────────────────────────────
 
 export type ConnectionMode = 'loading' | 'api' | 'offline';
 
 interface DataContextType {
   connectionMode: ConnectionMode;
-  isLoadingData: boolean;   // true saat initial fetch dari API belum selesai
+  isLoadingData: boolean;   // true saat pengambilan awal dari API belum selesai
 
   assets: Asset[];
   vulnerabilities: Vulnerability[];
@@ -143,16 +143,16 @@ interface DataContextType {
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
-// ─── Provider ─────────────────────────────────────────────────────────────────
+// ─── Penyedia ─────────────────────────────────────────────────────────────────
 
 export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const { user } = useAuth();
   const [connectionMode, setConnectionMode] = useState<ConnectionMode>('loading');
   const [isLoadingData, setIsLoadingData] = useState(true);
 
-  // ── State — digunakan untuk KEDUA mode (API dan offline) ──────────────────
-  // Di API mode: hanya in-memory (tidak sync ke localStorage)
-  // Di offline mode: sync ke localStorage via useLocalState
+  // ── Keadaan — digunakan untuk KEDUA mode (API dan offline) ────────────────
+  // Di mode API: hanya in-memory (tidak sinkron ke localStorage)
+  // Di mode offline: sinkron ke localStorage via useLocalState
   const [assets, setAssets]                             = useLocalState<Asset[]>('assets', initialAssets);
   const [vulnerabilities, setVulnerabilities]           = useLocalState<Vulnerability[]>('vulnerabilities', initialVulnerabilities);
   const [threats, setThreats]                           = useLocalState<Threat[]>('threats', initialThreats);
@@ -163,11 +163,11 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [maintenanceSchedules, setMaintenanceSchedules] = useLocalState<MaintenanceSchedule[]>('maintenanceSchedules', initialMaintenanceSchedules);
   const [auditLogs, setAuditLogs]                       = useLocalState<AuditLog[]>('auditLogs', []);
 
-  // ── Setter API-mode (TIDAK menyentuh localStorage) ────────────────────────
-  // Kita override setter dengan versi yang tidak sync LS saat API mode
+  // ── Pengatur mode API (TIDAK menyentuh localStorage) ─────────────────────
+  // Pengatur dioverride dengan versi yang tidak sinkron ke LS saat mode API
   const [apiMode, setApiMode] = useState(false);
 
-  // Wrappers: jika apiMode aktif, bypass localStorage sync dengan setState biasa
+  // Pembungkus: jika apiMode aktif, lewati sinkronisasi localStorage dengan setState biasa
   const [_assets, _setAssets]                             = useState<Asset[]>([]);
   const [_vulns, _setVulns]                               = useState<Vulnerability[]>([]);
   const [_threats, _setThreats]                           = useState<Threat[]>([]);
@@ -178,7 +178,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [_ms, _setMs]                                     = useState<MaintenanceSchedule[]>([]);
   const [_al, _setAl]                                     = useState<AuditLog[]>([]);
 
-  // Computed getters — ambil dari sumber yang benar
+  // Pengambil data terhitung — ambil dari sumber yang benar
   const A   = apiMode ? _assets    : assets;
   const V   = apiMode ? _vulns     : vulnerabilities;
   const T   = apiMode ? _threats   : threats;
@@ -189,7 +189,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const MS  = apiMode ? _ms        : maintenanceSchedules;
   const AL  = apiMode ? _al        : auditLogs;
 
-  // Setters terpadu
+  // Pengatur terpadu
   const setA  = apiMode ? _setAssets : setAssets;
   const setV  = apiMode ? _setVulns  : setVulnerabilities;
   const setTh = apiMode ? _setThreats : setThreats;
@@ -200,7 +200,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const setMS = apiMode ? _setMs     : setMaintenanceSchedules;
   const setAL = apiMode ? _setAl     : setAuditLogs;
 
-  // ── On auth change: detect backend & load data ────────────────────────────
+  // ── Saat auth berubah: deteksi backend & muat data ────────────────────────
   useEffect(() => {
     (async () => {
       if (!user) {
@@ -228,7 +228,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             maintenanceApi.getAll(),
             auditApi.getAll(),
           ]);
-          // Tulis ke API state (TIDAK ke localStorage)
+          // Tulis ke keadaan API (TIDAK ke localStorage)
           _setAssets(a);
           _setVulns(v);
           _setThreats(t);
@@ -244,17 +244,17 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       } else {
         setApiMode(false);
         setConnectionMode('offline');
-        // Offline mode: sudah pakai localStorage via useLocalState
+        // Mode offline: sudah memakai localStorage via useLocalState
       }
 
       setIsLoadingData(false);
     })();
   }, [user]);
 
-  // ── Helpers ────────────────────────────────────────────────────────────────
+  // ── Fungsi Bantu ──────────────────────────────────────────────────────────
   const nextId = (arr: { id: number }[]) => Math.max(0, ...arr.map((x) => x.id)) + 1;
 
-  // ── Asset CRUD ──────────────────────────────────────────────────────────────
+  // ── CRUD Aset ─────────────────────────────────────────────────────────────
   const addAsset = async (data: Omit<Asset, 'id' | 'total_value'>) => {
     if (apiMode) {
       const created = await assetsApi.create(data);
@@ -287,7 +287,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setAV((prev) => prev.filter((av) => av.asset_id !== id));
   };
 
-  // ── Vulnerability CRUD ──────────────────────────────────────────────────────
+  // ── CRUD Kerentanan ───────────────────────────────────────────────────────
   const addVulnerability = async (data: Omit<Vulnerability, 'id'>) => {
     if (apiMode) {
       const created = await vulnerabilitiesApi.create(data);
@@ -313,7 +313,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setVT((prev) => prev.filter((vt) => vt.vulnerability_id !== id));
   };
 
-  // ── Threat CRUD ─────────────────────────────────────────────────────────────
+  // ── CRUD Ancaman ──────────────────────────────────────────────────────────
   const addThreat = async (data: Omit<Threat, 'id'>) => {
     if (apiMode) {
       const created = await threatsApi.create(data);
@@ -339,7 +339,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setTC((prev) => prev.filter((tc) => tc.threat_id !== id));
   };
 
-  // ── Control CRUD ────────────────────────────────────────────────────────────
+  // ── CRUD Kontrol ──────────────────────────────────────────────────────────
   const addControl = async (data: Omit<Control, 'id'>) => {
     if (apiMode) {
       const created = await controlsApi.create(data);
@@ -364,9 +364,9 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setTC((prev) => prev.filter((tc) => tc.control_id !== id));
   };
 
-  // ── Mappings ─────────────────────────────────────────────────────────────────
+  // ── Pemetaan ──────────────────────────────────────────────────────────────
 
-  // Asset-Vulnerability
+  // Aset-Kerentanan
   const addAssetVulnerability = async (mapping: AssetVulnerability) => {
     if (apiMode) await mappingsApi.addAssetVulnerability(mapping);
     setAV((prev) => {
@@ -400,7 +400,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     );
   };
 
-  // Vulnerability-Threat
+  // Kerentanan-Ancaman
   const addVulnerabilityThreat = async (mapping: VulnerabilityThreat) => {
     if (apiMode) await mappingsApi.addVulnerabilityThreat(mapping);
     setVT((prev) => {
@@ -434,7 +434,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     );
   };
 
-  // Threat-Control
+  // Ancaman-Kontrol
   const addThreatControl = async (mapping: ThreatControl) => {
     if (apiMode) await mappingsApi.addThreatControl(mapping);
     setTC((prev) => {
@@ -468,7 +468,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     );
   };
 
-  // ── Maintenance ─────────────────────────────────────────────────────────────
+  // ── Pemeliharaan ──────────────────────────────────────────────────────────
   const addMaintenanceSchedule = async (data: Omit<MaintenanceSchedule, 'id'>) => {
     if (apiMode) {
       const created = await maintenanceApi.create(data);
@@ -501,7 +501,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  // ── Audit ───────────────────────────────────────────────────────────────────
+  // ── Audit ─────────────────────────────────────────────────────────────────
   const addAuditLog = async (user: string, action: string) => {
     if (apiMode) {
       const log = await auditApi.add(user, action);
@@ -516,10 +516,10 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  // ── Reset ───────────────────────────────────────────────────────────────────
+  // ── Reset ─────────────────────────────────────────────────────────────────
   const resetAllData = async () => {
     if (apiMode) {
-      // Panggil endpoint reset di backend yang truncate semua tabel & insert ulang seed
+      // Panggil endpoint reset di backend yang mengosongkan semua tabel & memasukkan ulang seed
       try {
         const res = await fetch(`${API_BASE}/api/reset`, {
           method: 'POST',
@@ -532,7 +532,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           const err = await res.json().catch(() => ({ error: res.statusText }));
           throw new Error(err.error || `HTTP ${res.status}`);
         }
-        // Re-fetch semua data dari MySQL setelah reset
+        // Ambil ulang semua data dari MySQL setelah reset
         const [a, v, t, c, av, vt, tc, m, al] = await Promise.all([
           assetsApi.getAll(),
           vulnerabilitiesApi.getAll(),
@@ -550,7 +550,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         console.error('[DataContext] Reset API failed:', err);
       }
     } else {
-      // Offline: reset localStorage ke data awal
+      // Mode offline: reset localStorage ke data awal
       setAssets(initialAssets);
       setVulnerabilities(initialVulnerabilities);
       setThreats(initialThreats);

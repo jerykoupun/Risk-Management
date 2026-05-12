@@ -3,7 +3,7 @@ const router  = express.Router();
 const db      = require('../db');
 const { requireRole, requireAdmin } = require('../middleware/roleAuth');
 
-// ─── Asset ↔ Vulnerability ────────────────────────────────────────────────────
+// ─── Aset ↔ Kerentanan ────────────────────────────────────────────────────────
 
 router.get('/asset-vulnerabilities', requireRole('admin', 'technician'), async (_req, res) => {
   try {
@@ -37,7 +37,7 @@ router.delete('/asset-vulnerabilities/:assetId/:vulnId', requireAdmin, async (re
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// ─── Vulnerability ↔ Threat ───────────────────────────────────────────────────
+// ─── Kerentanan ↔ Ancaman ─────────────────────────────────────────────────────
 
 router.get('/vulnerability-threats', requireRole('admin', 'technician'), async (_req, res) => {
   try {
@@ -71,7 +71,7 @@ router.delete('/vulnerability-threats/:vulnId/:threatId', requireAdmin, async (r
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// ─── Threat ↔ Control ─────────────────────────────────────────────────────────
+// ─── Ancaman ↔ Kontrol ────────────────────────────────────────────────────────
 
 router.get('/threat-controls', requireRole('admin', 'technician'), async (_req, res) => {
   try {

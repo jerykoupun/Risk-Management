@@ -83,7 +83,7 @@ function mapEvidenceRow(row) {
   };
 }
 
-// ─── Evidence (bukti foto) ───────────────────────────────────────────────────
+// ─── Bukti (bukti foto) ───────────────────────────────────────────────────────
 
 router.get('/:id/evidence', requireMaintenanceAssigneeOrAdmin(), async (req, res) => {
   try {
@@ -175,7 +175,7 @@ router.delete('/:id/evidence/:evidenceId', requireAdmin, async (req, res) => {
   }
 });
 
-// ─── Schedules ───────────────────────────────────────────────────────────────
+// ─── Jadwal ───────────────────────────────────────────────────────────────────
 
 router.get('/', requireRole('admin', 'technician'), async (_req, res) => {
   try {

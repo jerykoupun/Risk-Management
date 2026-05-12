@@ -50,11 +50,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Top Navigation */}
+      {/* Navigasi Atas */}
       <nav className="bg-white shadow-sm border-b border-gray-200 fixed top-0 left-0 right-0 z-30">
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            {/* Logo & Title */}
+            {/* Logo & Judul */}
             <div className="flex items-center">
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -73,9 +73,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               </div>
             </div>
 
-            {/* User Info + Storage Indicator */}
+            {/* Informasi Pengguna + Indikator Penyimpanan */}
             <div className="flex items-center gap-3">
-              {/* Connection mode badge */}
+              {/* Badge mode koneksi */}
               {connectionMode === 'loading' && (
                 <div className="hidden sm:flex items-center gap-1.5 bg-gray-100 border border-gray-200 rounded-lg px-2.5 py-1">
                   <Loader2 className="w-3.5 h-3.5 text-gray-500 animate-spin" />
@@ -111,7 +111,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         </div>
       </nav>
 
-      {/* Sidebar */}
+      {/* Bilah Samping */}
       <aside
         className={`fixed top-16 left-0 bottom-0 w-64 bg-white border-r border-gray-200 z-20 transition-transform duration-300 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
@@ -139,7 +139,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           })}
         </nav>
 
-        {/* Reset Data — admin only */}
+        {/* Reset Data — khusus admin */}
         {isAdmin && (
           <div className="p-4 border-t border-gray-100">
             {!showResetConfirm ? (
@@ -175,12 +175,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         )}
       </aside>
 
-      {/* Main Content */}
+      {/* Konten Utama */}
       <main className="pt-16 lg:pl-64">
         <div className="p-4 sm:p-6 lg:p-8">{children}</div>
       </main>
 
-      {/* Mobile Sidebar Overlay */}
+      {/* Overlay Bilah Samping Mobile */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 z-10 lg:hidden"

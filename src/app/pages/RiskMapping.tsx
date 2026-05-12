@@ -6,7 +6,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '../components/ui/tabs'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import * as XLSX from 'xlsx';
 
-// ─── Types & Helpers ──────────────────────────────────────────────────────────
+// ─── Tipe & Fungsi Bantu ──────────────────────────────────────────────────────
 
 type WeightMap = Record<string, number>;
 const mk = (a: number, b: number) => `${a}|${b}`;
@@ -36,7 +36,7 @@ const BTN_CLS: Record<number, string> = {
   3: 'border-red-400    bg-red-100    text-red-800',
 };
 
-// ─── Weight Selector (0/1/2/3 buttons) ───────────────────────────────────────
+// ─── Pemilih Bobot (tombol 0/1/2/3) ──────────────────────────────────────────
 
 const WeightSelector: React.FC<{
   value: number;
@@ -57,7 +57,7 @@ const WeightSelector: React.FC<{
   </div>
 );
 
-// ─── Matrix Cell ──────────────────────────────────────────────────────────────
+// ─── Sel Matriks ──────────────────────────────────────────────────────────────
 
 const MCell: React.FC<{ value: number; onClick: () => void }> = ({ value, onClick }) => (
   <td
@@ -70,7 +70,7 @@ const MCell: React.FC<{ value: number; onClick: () => void }> = ({ value, onClic
   </td>
 );
 
-// ─── Aggregate Cell ───────────────────────────────────────────────────────────
+// ─── Sel Agregat ──────────────────────────────────────────────────────────────
 
 const AggCell: React.FC<{ value: number; unit?: string }> = ({ value, unit = 'juta' }) => (
   <td className="border border-blue-300 bg-blue-50 text-center font-mono text-xs font-bold text-blue-800 min-w-[88px] h-8 px-1 whitespace-nowrap">
@@ -78,7 +78,7 @@ const AggCell: React.FC<{ value: number; unit?: string }> = ({ value, unit = 'ju
   </td>
 );
 
-// ─── Legend ───────────────────────────────────────────────────────────────────
+// ─── Legenda ──────────────────────────────────────────────────────────────────
 
 const Legend: React.FC = () => (
   <div className="flex flex-wrap gap-2 items-center mb-3">
@@ -92,7 +92,7 @@ const Legend: React.FC = () => (
   </div>
 );
 
-// ─── Collapsible wrapper ──────────────────────────────────────────────────────
+// ─── Pembungkus yang bisa dibuka-tutup ────────────────────────────────────────
 
 const Collapsible: React.FC<{ title: string; badge?: string; color?: string; children: React.ReactNode }> = ({
   title, badge, color = 'blue', children,
@@ -121,8 +121,8 @@ const Collapsible: React.FC<{ title: string; badge?: string; color?: string; chi
   );
 };
 
-// ─── Mapping Panel ─────────────────────────────────────────────────────────────
-// Step 1: Asset → Vulnerability
+// ─── Panel Pemetaan ───────────────────────────────────────────────────────────
+// Langkah 1: Aset → Kerentanan
 
 const MappingAssetVuln: React.FC<{
   weights: WeightMap;
@@ -199,7 +199,7 @@ const MappingAssetVuln: React.FC<{
         </div>
       )}
 
-      {/* Summary table: all non-zero mappings */}
+      {/* Tabel ringkasan: semua mapping bernilai bukan nol */}
       <div>
         <p className="text-xs font-semibold text-gray-600 mb-2">Semua Mapping Aktif (bobot &gt; 0)</p>
         <div className="max-h-48 overflow-auto border border-gray-200 rounded-lg">
@@ -244,7 +244,7 @@ const MappingAssetVuln: React.FC<{
   );
 };
 
-// ─── Mapping Panel Step 2: Vulnerability → Threat ─────────────────────────────
+// ─── Panel Pemetaan Langkah 2: Kerentanan → Ancaman ──────────────────────────
 
 const MappingVulnThreat: React.FC<{
   weights: WeightMap;
@@ -321,7 +321,7 @@ const MappingVulnThreat: React.FC<{
         </div>
       )}
 
-      {/* Active mappings summary */}
+      {/* Ringkasan mapping aktif */}
       <div>
         <p className="text-xs font-semibold text-gray-600 mb-2">Semua Mapping Aktif (bobot &gt; 0)</p>
         <div className="max-h-48 overflow-auto border border-gray-200 rounded-lg">
@@ -368,7 +368,7 @@ const MappingVulnThreat: React.FC<{
   );
 };
 
-// ─── Mapping Panel Step 3: Threat → Control ───────────────────────────────────
+// ─── Panel Pemetaan Langkah 3: Ancaman → Kontrol ─────────────────────────────
 
 const MappingThreatControl: React.FC<{
   weights: WeightMap;
@@ -449,7 +449,7 @@ const MappingThreatControl: React.FC<{
         </div>
       )}
 
-      {/* Active mappings summary */}
+      {/* Ringkasan mapping aktif */}
       <div>
         <p className="text-xs font-semibold text-gray-600 mb-2">Semua Mapping Aktif (bobot &gt; 0)</p>
         <div className="max-h-48 overflow-auto border border-gray-200 rounded-lg">
@@ -496,7 +496,7 @@ const MappingThreatControl: React.FC<{
   );
 };
 
-// ─── Matrix 1 Grid ────────────────────────────────────────────────────────────
+// ─── Grid Matriks 1 ───────────────────────────────────────────────────────────
 
 const Matrix1Grid: React.FC<{
   weights: WeightMap;
@@ -531,7 +531,7 @@ const Matrix1Grid: React.FC<{
       <div className="overflow-auto rounded-lg border border-gray-300 shadow-sm">
         <table className="border-collapse text-xs" style={{ minWidth: 'max-content' }}>
           <thead>
-            {/* Header row 1: titles */}
+            {/* Baris header 1: judul */}
             <tr className="bg-slate-700 text-white">
               <th className="border border-slate-600 px-3 py-2 text-left sticky left-0 bg-slate-700 z-20 min-w-[170px]">
                 Vulnerability / Asset
@@ -551,7 +551,7 @@ const Matrix1Grid: React.FC<{
                 Aggregate Impact<br />(juta IDR)
               </th>
             </tr>
-            {/* Header row 2: asset monetary values */}
+            {/* Baris header 2: nilai moneter aset */}
             <tr className="bg-slate-100">
               <td className="border border-gray-300 px-3 py-1 text-gray-500 italic sticky left-0 bg-slate-100 z-20 text-[10px]">
                 ← Nilai Aset (juta IDR)
@@ -604,7 +604,7 @@ const Matrix1Grid: React.FC<{
         * Hover header kolom untuk melihat nama lengkap & nilai aset. Klik sel untuk mengubah bobot (0→1→2→3→0).
       </p>
 
-      {/* Ranking */}
+      {/* Peringkat */}
       <div className="mt-5">
         <h3 className="font-semibold text-gray-700 mb-2 text-sm">Peringkat Impact (Kerentanan)</h3>
         <table className="w-full text-sm border-collapse">
@@ -644,7 +644,7 @@ const Matrix1Grid: React.FC<{
   );
 };
 
-// ─── Matrix 2 Grid ────────────────────────────────────────────────────────────
+// ─── Grid Matriks 2 ───────────────────────────────────────────────────────────
 
 const Matrix2Grid: React.FC<{
   weights: WeightMap;
@@ -698,7 +698,7 @@ const Matrix2Grid: React.FC<{
                 Threat Importance<br />(juta IDR)
               </th>
             </tr>
-            {/* Impact aggregates from Matrix 1 */}
+            {/* Agregat dampak dari Matriks 1 */}
             <tr className="bg-orange-50">
               <td className="border border-gray-300 px-3 py-1 text-gray-500 italic sticky left-0 bg-orange-50 z-20 text-[10px]">
                 ← Aggregate Impact (M1)
@@ -750,7 +750,7 @@ const Matrix2Grid: React.FC<{
         * Baris biru di header = nilai Aggregate Impact dari Matriks 1, digunakan sebagai I dalam rumus Σ(I × T).
       </p>
 
-      {/* Ranking */}
+      {/* Peringkat */}
       <div className="mt-5">
         <h3 className="font-semibold text-gray-700 mb-2 text-sm">Peringkat Threat Importance</h3>
         <table className="w-full text-sm border-collapse">
@@ -790,7 +790,7 @@ const Matrix2Grid: React.FC<{
   );
 };
 
-// ─── Matrix 3 Grid ────────────────────────────────────────────────────────────
+// ─── Grid Matriks 3 ───────────────────────────────────────────────────────────
 
 const Matrix3Grid: React.FC<{
   weights: WeightMap;
@@ -844,7 +844,7 @@ const Matrix3Grid: React.FC<{
                 Value of Control<br />(juta IDR)
               </th>
             </tr>
-            {/* Threat importance from Matrix 2 */}
+            {/* Tingkat kepentingan ancaman dari Matriks 2 */}
             <tr className="bg-green-50">
               <td className="border border-gray-300 px-3 py-1 text-gray-500 italic sticky left-0 bg-green-50 z-20 text-[10px]">
                 ← Threat Importance (M2)
@@ -900,7 +900,7 @@ const Matrix3Grid: React.FC<{
         * Baris oranye di header = Threat Importance dari Matriks 2, digunakan sebagai T dalam rumus Σ(T × C).
       </p>
 
-      {/* Ranking */}
+      {/* Peringkat */}
       <div className="mt-5">
         <h3 className="font-semibold text-gray-700 mb-2 text-sm">Peringkat Value of Control</h3>
         <table className="w-full text-sm border-collapse">
@@ -946,7 +946,7 @@ const Matrix3Grid: React.FC<{
   );
 };
 
-// ─── Main Component ───────────────────────────────────────────────────────────
+// ─── Komponen Utama ───────────────────────────────────────────────────────────
 
 export const RiskMapping: React.FC = () => {
   const {
@@ -954,7 +954,7 @@ export const RiskMapping: React.FC = () => {
     assetVulnerabilities, vulnerabilityThreats, threatControls,
   } = useData();
 
-  // ── Initialize weights from pivot data ──
+  // ── Inisialisasi bobot dari data pivot ──
   const [m1Weights, setM1Weights] = useState<WeightMap>(() => {
     const map: WeightMap = {};
     assetVulnerabilities.forEach((av) => {
@@ -979,8 +979,8 @@ export const RiskMapping: React.FC = () => {
     return map;
   });
 
-  // ── Cascaded Calculations ──────────────────────────────────────────────────
-  // Matrix 1: Impact = Σ (A × V)  — A in juta IDR, V = weight 0-3
+  // ── Perhitungan Berjenjang ────────────────────────────────────────────────
+  // Matriks 1: Dampak = Σ (A × V)  — A dalam juta IDR, V = bobot 0-3
   const m1Agg = useMemo<Record<number, number>>(() => {
     const r: Record<number, number> = {};
     vulnerabilities.forEach((vuln) => {
@@ -994,7 +994,7 @@ export const RiskMapping: React.FC = () => {
     return r;
   }, [vulnerabilities, assets, m1Weights]);
 
-  // Matrix 2: Threat Importance = Σ (I × T)  — I from M1 (juta), T = weight 0-3
+  // Matriks 2: Kepentingan Ancaman = Σ (I × T)  — I dari M1 (juta), T = bobot 0-3
   const m2Agg = useMemo<Record<number, number>>(() => {
     const r: Record<number, number> = {};
     threats.forEach((threat) => {
@@ -1008,7 +1008,7 @@ export const RiskMapping: React.FC = () => {
     return r;
   }, [threats, vulnerabilities, m1Agg, m2Weights]);
 
-  // Matrix 3: Value of Control = Σ (T × C)  — T from M2, C = weight 0-3
+  // Matriks 3: Nilai Kontrol = Σ (T × C)  — T dari M2, C = bobot 0-3
   const m3Agg = useMemo<Record<number, number>>(() => {
     const r: Record<number, number> = {};
     controls.forEach((ctrl) => {
@@ -1035,11 +1035,11 @@ export const RiskMapping: React.FC = () => {
     setM3Weights(m3);
   };
 
-  // ── Export Excel ───────────────────────────────────────────────────────────
+  // ── Ekspor Excel ──────────────────────────────────────────────────────────
   const handleExport = () => {
     const wb = XLSX.utils.book_new();
 
-    // Sheet 1: Asset/Vulnerability
+    // Lembar 1: Aset/Kerentanan
     const s1: any[][] = [
       ['Rumus: Aggregate Impact = Σ(A × V)  |  A = Nilai Aset (juta IDR), V = Bobot Hubungan (0-3)'],
       ['Vulnerability / Asset', ...assets.map((a) => a.name), 'Aggregate Impact (juta IDR)'],
@@ -1053,7 +1053,7 @@ export const RiskMapping: React.FC = () => {
     });
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s1), 'M1-Asset-Vulnerability');
 
-    // Sheet 2: Vulnerability/Threat
+    // Lembar 2: Kerentanan/Ancaman
     const s2: any[][] = [
       ['Rumus: Threat Importance = Σ(I × T)  |  I = Impact dari M1 (juta IDR), T = Bobot Ancaman (0-3)'],
       ['Threat / Vulnerability', ...vulnerabilities.map((v) => v.name), 'Threat Importance (juta IDR)'],
@@ -1067,7 +1067,7 @@ export const RiskMapping: React.FC = () => {
     });
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s2), 'M2-Vulnerability-Threat');
 
-    // Sheet 3: Threat/Control
+    // Lembar 3: Ancaman/Kontrol
     const s3: any[][] = [
       ['Rumus: Value of Control = Σ(T × C)  |  T = Threat Importance dari M2, C = Bobot Kontrol (0-3)'],
       ['Control / Threat', ...threats.map((t) => t.name), 'Value of Control (juta IDR)'],
@@ -1084,7 +1084,7 @@ export const RiskMapping: React.FC = () => {
     XLSX.writeFile(wb, 'Siladen_Risk_Matrices.xlsx');
   };
 
-  // ── Summary picks ──────────────────────────────────────────────────────────
+  // ── Pilihan ringkasan ─────────────────────────────────────────────────────
   const topVuln = [...vulnerabilities].sort((a, b) => (m1Agg[b.id] ?? 0) - (m1Agg[a.id] ?? 0))[0];
   const topThreat = [...threats].sort((a, b) => (m2Agg[b.id] ?? 0) - (m2Agg[a.id] ?? 0))[0];
   const topCtrl = [...controls].sort((a, b) => (m3Agg[b.id] ?? 0) - (m3Agg[a.id] ?? 0))[0];
@@ -1093,7 +1093,7 @@ export const RiskMapping: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      {/* ── Header ── */}
+      {/* ── Bagian Kepala ── */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Risk Matrix Analysis</h1>
@@ -1111,7 +1111,7 @@ export const RiskMapping: React.FC = () => {
         </div>
       </div>
 
-      {/* ── Workflow ── */}
+      {/* ── Alur Kerja ── */}
       <div className="bg-gradient-to-r from-blue-50 via-orange-50 to-green-50 rounded-xl border border-gray-200 p-4">
         <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
           {[
@@ -1143,7 +1143,7 @@ export const RiskMapping: React.FC = () => {
         </p>
       </div>
 
-      {/* ── Summary Cards ── */}
+      {/* ── Kartu Ringkasan ── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
           <p className="text-xs text-blue-500 uppercase tracking-wide">Highest Impact Vulnerability</p>
@@ -1162,7 +1162,7 @@ export const RiskMapping: React.FC = () => {
         </div>
       </div>
 
-      {/* ── Main Tabs ── */}
+      {/* ── Tab Utama ── */}
       <Tabs defaultValue="mapping" className="w-full">
         <TabsList className="mb-4 bg-gray-100 p-1 rounded-lg h-auto flex-wrap gap-1">
           <TabsTrigger value="mapping" className="data-[state=active]:bg-gray-700 data-[state=active]:text-white rounded-md px-4 py-2 text-sm">
@@ -1179,7 +1179,7 @@ export const RiskMapping: React.FC = () => {
           </TabsTrigger>
         </TabsList>
 
-        {/* ── Tab: Mapping Setup ── */}
+        {/* ── Tab: Penyiapan Pemetaan ── */}
         <TabsContent value="mapping" className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
           <h2 className="font-bold text-gray-800 mb-1">Mapping & Penentuan Bobot Hubungan</h2>
           <p className="text-sm text-gray-500 mb-5">
@@ -1229,7 +1229,7 @@ export const RiskMapping: React.FC = () => {
           </Collapsible>
         </TabsContent>
 
-        {/* ── Tab: Matrix 1 ── */}
+        {/* ── Tab: Matriks 1 ── */}
         <TabsContent value="m1" className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
           <h2 className="font-bold text-gray-800 mb-1">Matriks 1 — Asset / Vulnerability</h2>
           <p className="text-sm text-gray-500 mb-4">
@@ -1244,7 +1244,7 @@ export const RiskMapping: React.FC = () => {
           />
         </TabsContent>
 
-        {/* ── Tab: Matrix 2 ── */}
+        {/* ── Tab: Matriks 2 ── */}
         <TabsContent value="m2" className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
           <h2 className="font-bold text-gray-800 mb-1">Matriks 2 — Vulnerability / Threat</h2>
           <p className="text-sm text-gray-500 mb-4">
@@ -1260,7 +1260,7 @@ export const RiskMapping: React.FC = () => {
           />
         </TabsContent>
 
-        {/* ── Tab: Matrix 3 ── */}
+        {/* ── Tab: Matriks 3 ── */}
         <TabsContent value="m3" className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
           <h2 className="font-bold text-gray-800 mb-1">Matriks 3 — Threat / Control</h2>
           <p className="text-sm text-gray-500 mb-4">
@@ -1277,7 +1277,7 @@ export const RiskMapping: React.FC = () => {
         </TabsContent>
       </Tabs>
 
-      {/* ── Formula Reference ── */}
+      {/* ── Referensi Rumus ── */}
       <div className="bg-gray-50 border border-gray-200 rounded-xl p-5">
         <h3 className="font-semibold text-gray-800 mb-3 text-sm">Referensi Formula Perhitungan Berjenjang</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

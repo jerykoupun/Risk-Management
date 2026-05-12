@@ -1,5 +1,5 @@
 /**
- * Migrasi ringan saat startup / setup — menambah kolom & tabel tanpa menghapus data.
+ * Migrasi ringan saat awal berjalan / setup — menambah kolom & tabel tanpa menghapus data.
  */
 const path = require('path');
 const fs = require('fs');
@@ -50,7 +50,7 @@ async function runMigrations(db) {
       WHERE ms.assigned_to_user_id IS NULL AND ms.assigned_to IS NOT NULL AND ms.assigned_to != ''
     `);
   } catch {
-    /* ignore */
+    /* abaikan */
   }
 
   const dir = path.join(__dirname, 'uploads', 'maintenance');

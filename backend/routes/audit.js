@@ -3,7 +3,7 @@ const router  = express.Router();
 const db      = require('../db');
 const { requireRole } = require('../middleware/roleAuth');
 
-// GET /api/audit-logs?limit=100
+// Ambil log audit
 router.get('/', requireRole('admin', 'technician'), async (req, res) => {
   const limit = Math.min(parseInt(req.query.limit || '200'), 500);
   try {
@@ -15,7 +15,7 @@ router.get('/', requireRole('admin', 'technician'), async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// POST /api/audit-logs
+// Buat log audit
 router.post('/', requireRole('admin', 'technician'), async (req, res) => {
   const { action } = req.body;
   const actor = req.user?.name;

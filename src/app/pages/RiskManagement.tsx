@@ -46,7 +46,7 @@ export const RiskManagement: React.FC = () => {
             <TabsTrigger value="controls">Controls</TabsTrigger>
           </TabsList>
 
-          {/* Vulnerabilities Tab */}
+          {/* Tab Kerentanan */}
           <TabsContent value="vulnerabilities" className="mt-6">
             <VulnerabilitiesSection
               vulnerabilities={vulnerabilities}
@@ -58,7 +58,7 @@ export const RiskManagement: React.FC = () => {
             />
           </TabsContent>
 
-          {/* Threats Tab */}
+          {/* Tab Ancaman */}
           <TabsContent value="threats" className="mt-6">
             <ThreatsSection
               threats={threats}
@@ -70,7 +70,7 @@ export const RiskManagement: React.FC = () => {
             />
           </TabsContent>
 
-          {/* Controls Tab */}
+          {/* Tab Kontrol */}
           <TabsContent value="controls" className="mt-6">
             <ControlsSection
               controls={controls}
@@ -87,7 +87,7 @@ export const RiskManagement: React.FC = () => {
   );
 };
 
-// Vulnerabilities Section Component
+// Komponen Bagian Kerentanan
 const VulnerabilitiesSection: React.FC<any> = ({
   vulnerabilities,
   addVulnerability,
@@ -216,7 +216,7 @@ const VulnerabilitiesSection: React.FC<any> = ({
   );
 };
 
-// Threats Section Component
+// Komponen Bagian Ancaman
 const ThreatsSection: React.FC<any> = ({ threats, addThreat, updateThreat, deleteThreat, addAuditLog, userName }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -335,7 +335,7 @@ const ThreatsSection: React.FC<any> = ({ threats, addThreat, updateThreat, delet
   );
 };
 
-// Controls Section Component
+// Komponen Bagian Kontrol
 const ControlsSection: React.FC<any> = ({ controls, addControl, updateControl, deleteControl, addAuditLog, userName }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);

@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
 
-// ─── Code Block ───────────────────────────────────────────────────────────────
+// ─── Blok Kode ────────────────────────────────────────────────────────────────
 const Code: React.FC<{ children: string; lang?: string }> = ({ children, lang = 'bash' }) => {
   const [copied, setCopied] = useState(false);
   const copy = () => {
@@ -31,7 +31,7 @@ const Code: React.FC<{ children: string; lang?: string }> = ({ children, lang = 
   );
 };
 
-// ─── Step Card ────────────────────────────────────────────────────────────────
+// ─── Kartu Langkah ────────────────────────────────────────────────────────────
 const Step: React.FC<{
   num: number | string;
   title: string;
@@ -70,7 +70,7 @@ const Step: React.FC<{
   );
 };
 
-// ─── Info Box ─────────────────────────────────────────────────────────────────
+// ─── Kotak Informasi ──────────────────────────────────────────────────────────
 const Info: React.FC<{ type?: 'info' | 'warn' | 'success' | 'tip'; children: React.ReactNode }> = ({
   type = 'info', children,
 }) => {
@@ -94,7 +94,7 @@ const Info: React.FC<{ type?: 'info' | 'warn' | 'success' | 'tip'; children: Rea
   );
 };
 
-// ─── Storage Info ─────────────────────────────────────────────────────────────
+// ─── Informasi Penyimpanan ────────────────────────────────────────────────────
 const StorageInfo: React.FC = () => {
   const { assets, vulnerabilities, threats, controls, maintenanceSchedules, auditLogs, connectionMode } = useData();
   const items = [
@@ -152,14 +152,14 @@ const StorageInfo: React.FC = () => {
   );
 };
 
-// ─── Main ─────────────────────────────────────────────────────────────────────
+// ─── Utama ────────────────────────────────────────────────────────────────────
 export const Settings: React.FC = () => {
   const { connectionMode } = useData();
 
   return (
     <div className="max-w-3xl mx-auto space-y-8">
 
-      {/* ── Header ── */}
+      {/* ── Bagian Kepala ── */}
       <div>
         <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
           <SettingsIcon className="w-6 h-6 text-blue-600" />
@@ -170,7 +170,7 @@ export const Settings: React.FC = () => {
         </p>
       </div>
 
-      {/* ── Connection Status ── */}
+      {/* ── Status Koneksi ── */}
       {connectionMode === 'loading' && (
         <div className="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-xl p-4">
           <Loader2 className="w-5 h-5 text-gray-500 animate-spin shrink-0" />
@@ -203,7 +203,7 @@ export const Settings: React.FC = () => {
         </div>
       )}
 
-      {/* ── Data Status ── */}
+      {/* ── Status Data ── */}
       <StorageInfo />
 
       {/* ── Arsitektur ── */}
@@ -346,7 +346,7 @@ sudo systemctl start mysql`}</Code>
       </section>
 
       {/* ══════════════════════════════════════════════
-          BAGIAN C — SETUP FRONTEND
+          BAGIAN C — PENYIAPAN FRONTEND
       ══════════════════════════════════════════════ */}
       <section>
         <h2 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2 pb-2 border-b border-gray-200">
@@ -385,7 +385,7 @@ sudo systemctl start mysql`}</Code>
       </section>
 
       {/* ══════════════════════════════════════════════
-          BAGIAN D — SETUP BACKEND + MySQL
+          BAGIAN D — PENYIAPAN BACKEND + MySQL
       ══════════════════════════════════════════════ */}
       <section>
         <h2 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2 pb-2 border-b border-gray-200">
@@ -519,7 +519,7 @@ ADMIN_KEY=siladen-reset-2026`}</Code>
       </section>
 
       {/* ══════════════════════════════════════════════
-          TROUBLESHOOTING
+          PEMECAHAN MASALAH
       ══════════════════════════════════════════════ */}
       <section>
         <h2 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2 pb-2 border-b border-gray-200">
@@ -569,7 +569,7 @@ ADMIN_KEY=siladen-reset-2026`}</Code>
       </section>
 
       {/* ══════════════════════════════════════════════
-          API ENDPOINTS
+          ENDPOINT API
       ══════════════════════════════════════════════ */}
       <section>
         <div className="bg-white rounded-xl border border-gray-200 p-5">

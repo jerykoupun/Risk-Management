@@ -1,7 +1,7 @@
 /**
  * DataLoadingGuard
- * Menampilkan loading screen saat initial fetch dari MySQL API belum selesai.
- * Mencegah komponen render dengan data statis/kosong sebelum data DB tersedia.
+ * Menampilkan layar loading saat pengambilan awal dari API MySQL belum selesai.
+ * Mencegah komponen ditampilkan dengan data statis/kosong sebelum data DB tersedia.
  */
 import React from 'react';
 import { Database, Wifi, Loader2 } from 'lucide-react';
@@ -16,12 +16,12 @@ export const DataLoadingGuard: React.FC<Props> = ({ children }) => {
   const { user } = useAuth();
   const { connectionMode, isLoadingData } = useData();
 
-  // Hanya tampilkan loading saat mode API sedang fetch — offline langsung tampil
+  // Hanya tampilkan loading saat mode API sedang mengambil data — offline langsung tampil
   if (user && (connectionMode === 'loading' || (connectionMode === 'api' && isLoadingData))) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          {/* Animated icon */}
+          {/* Ikon animasi */}
           <div className="relative inline-flex items-center justify-center mb-6">
             <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center">
               <Database className="w-10 h-10 text-blue-600" />
@@ -40,7 +40,7 @@ export const DataLoadingGuard: React.FC<Props> = ({ children }) => {
               : 'Mengambil data dari database siladen_risk_db...'}
           </p>
 
-          {/* Progress steps */}
+          {/* Langkah progres */}
           <div className="flex flex-col gap-2 text-left bg-white border border-gray-200 rounded-xl p-4 max-w-xs mx-auto">
             {[
               { label: 'Health check backend', done: connectionMode !== 'loading' },

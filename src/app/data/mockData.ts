@@ -10,7 +10,7 @@ import {
   User,
 } from '../types';
 
-// Mock Users
+// Data Pengguna Tiruan
 export const mockUsers: User[] = [
   {
     id: 1,
@@ -26,7 +26,7 @@ export const mockUsers: User[] = [
   },
 ];
 
-// Assets (Siladen Resort Case Study)
+// Aset (Studi Kasus Siladen Resort)
 export const initialAssets: Asset[] = [
   { id: 1, name: 'AC Unit - Lobby', category: 'AC Units', type: 'Tangible', unit_price: 5000000, quantity: 1, total_value: 5000000 },
   { id: 2, name: 'AC Unit - Room 101', category: 'AC Units', type: 'Tangible', unit_price: 5000000, quantity: 1, total_value: 5000000 },
@@ -56,7 +56,7 @@ export const initialAssets: Asset[] = [
   { id: 26, name: 'Human Capital', category: 'Personnel', type: 'Intangible', unit_price: 150000000, quantity: 1, total_value: 150000000 },
 ];
 
-// Vulnerabilities
+// Kerentanan
 export const initialVulnerabilities: Vulnerability[] = [
   { id: 1, name: 'Aging Components', description: 'Components nearing end of useful life' },
   { id: 2, name: 'Lack of Regular Maintenance', description: 'Insufficient preventive maintenance schedule' },
@@ -66,7 +66,7 @@ export const initialVulnerabilities: Vulnerability[] = [
   { id: 6, name: 'No Backup System', description: 'Single point of failure without redundancy' },
 ];
 
-// Threats
+// Ancaman
 export const initialThreats: Threat[] = [
   { id: 1, name: 'Hardware Failure', description: 'Mechanical or electrical component breakdown' },
   { id: 2, name: 'Short Circuit', description: 'Electrical fault causing system damage' },
@@ -76,7 +76,7 @@ export const initialThreats: Threat[] = [
   { id: 6, name: 'Corrosion Damage', description: 'Material degradation from environmental factors' },
 ];
 
-// Controls
+// Kontrol
 export const initialControls: Control[] = [
   { id: 1, name: 'Preventive Maintenance (3-Monthly)', type: 'Preventive', cost: 15000000, effectiveness: 3, status: 'Active' },
   { id: 2, name: 'Asset Insurance Policy', type: 'Preventive', cost: 25000000, effectiveness: 2, status: 'Active' },
@@ -88,79 +88,79 @@ export const initialControls: Control[] = [
   { id: 8, name: 'Environmental Monitoring', type: 'Detective', cost: 10000000, effectiveness: 2, status: 'Pending' },
 ];
 
-// Pivot: Asset-Vulnerability (Impact Scale)
+// Pivot: Aset-Kerentanan (Skala Dampak)
 export const initialAssetVulnerabilities: AssetVulnerability[] = [
-  // AC Units - Aging Components
+  // Unit AC - Komponen Tua
   { asset_id: 1, vulnerability_id: 1, impact_scale: 2 },
   { asset_id: 2, vulnerability_id: 1, impact_scale: 2 },
   { asset_id: 3, vulnerability_id: 1, impact_scale: 2 },
   { asset_id: 4, vulnerability_id: 1, impact_scale: 2 },
-  // AC Units - Lack of Maintenance
+  // Unit AC - Kurang Pemeliharaan
   { asset_id: 1, vulnerability_id: 2, impact_scale: 3 },
   { asset_id: 5, vulnerability_id: 2, impact_scale: 3 },
   { asset_id: 6, vulnerability_id: 2, impact_scale: 3 },
-  // Kitchen - Environmental Exposure
+  // Dapur - Paparan Lingkungan
   { asset_id: 9, vulnerability_id: 5, impact_scale: 3 },
   { asset_id: 10, vulnerability_id: 5, impact_scale: 3 },
   { asset_id: 11, vulnerability_id: 5, impact_scale: 2 },
-  // Kitchen - Electrical Overload
+  // Dapur - Beban Listrik Berlebih
   { asset_id: 10, vulnerability_id: 3, impact_scale: 3 },
   { asset_id: 13, vulnerability_id: 3, impact_scale: 2 },
-  // Computer - No Backup
+  // Komputer - Tanpa Cadangan
   { asset_id: 18, vulnerability_id: 6, impact_scale: 3 },
   { asset_id: 19, vulnerability_id: 6, impact_scale: 3 },
-  // Computer - Physical Security
+  // Komputer - Keamanan Fisik
   { asset_id: 18, vulnerability_id: 4, impact_scale: 2 },
   { asset_id: 19, vulnerability_id: 4, impact_scale: 2 },
-  // Generator - Aging Components
+  // Generator - Komponen Tua
   { asset_id: 20, vulnerability_id: 1, impact_scale: 3 },
 ];
 
-// Pivot: Vulnerability-Threat (Likelihood Scale)
+// Pivot: Kerentanan-Ancaman (Skala Kemungkinan)
 export const initialVulnerabilityThreats: VulnerabilityThreat[] = [
-  // Aging Components -> Hardware Failure
+  // Komponen Tua -> Kegagalan Perangkat Keras
   { vulnerability_id: 1, threat_id: 1, likelihood_scale: 3 },
-  // Lack of Maintenance -> Hardware Failure
+  // Kurang Pemeliharaan -> Kegagalan Perangkat Keras
   { vulnerability_id: 2, threat_id: 1, likelihood_scale: 3 },
-  // Electrical Overload -> Short Circuit
+  // Beban Listrik Berlebih -> Korsleting
   { vulnerability_id: 3, threat_id: 2, likelihood_scale: 2 },
-  // Electrical Overload -> Fire Hazard
+  // Beban Listrik Berlebih -> Bahaya Kebakaran
   { vulnerability_id: 3, threat_id: 5, likelihood_scale: 2 },
-  // Physical Security Gap -> Theft
+  // Celah Keamanan Fisik -> Pencurian
   { vulnerability_id: 4, threat_id: 3, likelihood_scale: 2 },
-  // Environmental Exposure -> Corrosion
+  // Paparan Lingkungan -> Korosi
   { vulnerability_id: 5, threat_id: 6, likelihood_scale: 2 },
-  // Environmental Exposure -> Hardware Failure
+  // Paparan Lingkungan -> Kegagalan Perangkat Keras
   { vulnerability_id: 5, threat_id: 1, likelihood_scale: 2 },
-  // No Backup -> Power Surge
+  // Tanpa Cadangan -> Lonjakan Daya
   { vulnerability_id: 6, threat_id: 4, likelihood_scale: 2 },
 ];
 
-// Pivot: Threat-Control
+// Pivot: Ancaman-Kontrol
 export const initialThreatControls: ThreatControl[] = [
-  // Hardware Failure -> Preventive Maintenance
+  // Kegagalan Perangkat Keras -> Pemeliharaan Preventif
   { threat_id: 1, control_id: 1, mitigation_scale: 3 },
-  // Hardware Failure -> Insurance
+  // Kegagalan Perangkat Keras -> Asuransi
   { threat_id: 1, control_id: 2, mitigation_scale: 3 },
-  // Short Circuit -> Voltage Stabilizer
+  // Korsleting -> Penstabil Tegangan
   { threat_id: 2, control_id: 6, mitigation_scale: 3 },
-  // Short Circuit -> Fire Suppression
+  // Korsleting -> Sistem Pemadam Kebakaran
   { threat_id: 2, control_id: 5, mitigation_scale: 2 },
-  // Theft -> CCTV
+  // Pencurian -> CCTV
   { threat_id: 3, control_id: 4, mitigation_scale: 3 },
-  // Theft -> Access Control
+  // Pencurian -> Kontrol Akses
   { threat_id: 3, control_id: 7, mitigation_scale: 2 },
-  // Power Surge -> Voltage Stabilizer
+  // Lonjakan Daya -> Penstabil Tegangan
   { threat_id: 4, control_id: 6, mitigation_scale: 3 },
-  // Power Surge -> Data Backup
+  // Lonjakan Daya -> Cadangan Data
   { threat_id: 4, control_id: 3, mitigation_scale: 3 },
-  // Fire Hazard -> Fire Suppression
+  // Bahaya Kebakaran -> Sistem Pemadam Kebakaran
   { threat_id: 5, control_id: 5, mitigation_scale: 3 },
-  // Corrosion -> Environmental Monitoring
+  // Korosi -> Pemantauan Lingkungan
   { threat_id: 6, control_id: 8, mitigation_scale: 2 },
 ];
 
-// Maintenance Schedule
+// Jadwal Pemeliharaan
 export const initialMaintenanceSchedules: MaintenanceSchedule[] = [
   { id: 1, asset_id: 1,  scheduled_date: '2026-04-20', status: 'Pending',   priority: 'Medium', assigned_to: 'Mike Johnson', notes: 'Quarterly AC filter cleaning and coolant check' },
   { id: 2, asset_id: 2,  scheduled_date: '2026-04-22', status: 'Pending',   priority: 'Low',    assigned_to: 'Mike Johnson', notes: 'Quarterly AC maintenance – Room 101' },

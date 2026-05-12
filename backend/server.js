@@ -33,7 +33,7 @@ app.use(cors({
 app.use(express.json());
 app.use('/uploads/maintenance', express.static(maintenanceUploadStatic));
 
-// ─── Request Logger (dev) ─────────────────────────────────────────────────────
+// ─── Pencatat Permintaan (dev) ────────────────────────────────────────────────
 if (process.env.NODE_ENV !== 'production') {
   app.use((req, _res, next) => {
     console.log(`${new Date().toTimeString().slice(0,8)}  ${req.method.padEnd(6)} ${req.path}`);
@@ -41,7 +41,7 @@ if (process.env.NODE_ENV !== 'production') {
   });
 }
 
-// ─── Routes ───────────────────────────────────────────────────────────────────
+// ─── Rute ─────────────────────────────────────────────────────────────────────
 app.use('/api/auth',             require('./routes/auth'));
 app.use('/api/users',           require('./routes/users'));
 app.use('/api/assets',           require('./routes/assets'));
@@ -53,7 +53,7 @@ app.use('/api/maintenance',      require('./routes/maintenance'));
 app.use('/api/audit-logs',       require('./routes/audit'));
 app.use('/api/reset',            require('./routes/reset'));
 
-// ─── Health Check ─────────────────────────────────────────────────────────────
+// ─── Pemeriksaan Kesehatan ────────────────────────────────────────────────────
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
@@ -65,13 +65,13 @@ app.get('/api/health', (_req, res) => {
 // ─── 404 ──────────────────────────────────────────────────────────────────────
 app.use((_req, res) => res.status(404).json({ error: 'Endpoint not found' }));
 
-// ─── Error Handler ────────────────────────────────────────────────────────────
+// ─── Penangan Kesalahan ───────────────────────────────────────────────────────
 app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ error: err.message || 'Internal server error' });
 });
 
-// ─── Start ────────────────────────────────────────────────────────────────────
+// ─── Mulai ────────────────────────────────────────────────────────────────────
 (async () => {
   try {
     const conn = await db.getConnection();

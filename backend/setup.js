@@ -10,7 +10,7 @@ const { runMigrations } = require('./migrate');
 const DB_NAME = process.env.DB_NAME || 'siladen_risk_db';
 
 async function run() {
-  // Connect tanpa database dulu (untuk membuat database)
+  // Koneksi tanpa database dulu (untuk membuat database)
   const conn = await mysql.createConnection({
     host:     process.env.DB_HOST     || 'localhost',
     port:     parseInt(process.env.DB_PORT || '3306'),
@@ -148,7 +148,7 @@ async function run() {
     )
   `);
 
-  // ── Seed Users (selalu upsert) ───────────────────────────────────────────
+  // ── Seed Pengguna (selalu upsert) ────────────────────────────────────────
   const defaultAdminPassword = process.env.ADMIN_PASSWORD || 'password';
   const defaultTechPassword  = process.env.TECH_PASSWORD  || 'password';
   const users = [
@@ -194,7 +194,7 @@ async function run() {
     return;
   }
 
-  // ── Seed Assets ───────────────────────────────────────────────────────────
+  // ── Seed Aset ────────────────────────────────────────────────────────────
   console.log('🌱 Mengisi data awal (seed)...');
 
   const assets = [
@@ -232,7 +232,7 @@ async function run() {
     );
   }
 
-  // ── Seed Vulnerabilities ──────────────────────────────────────────────────
+  // ── Seed Kerentanan ──────────────────────────────────────────────────────
   const vulns = [
     ['Aging Components',          'Components nearing end of useful life'],
     ['Lack of Regular Maintenance','Insufficient preventive maintenance schedule'],
@@ -245,7 +245,7 @@ async function run() {
     await conn.execute('INSERT INTO vulnerabilities (name, description) VALUES (?, ?)', v);
   }
 
-  // ── Seed Threats ──────────────────────────────────────────────────────────
+  // ── Seed Ancaman ─────────────────────────────────────────────────────────
   const threats = [
     ['Hardware Failure', 'Mechanical or electrical component breakdown'],
     ['Short Circuit',    'Electrical fault causing system damage'],
@@ -258,7 +258,7 @@ async function run() {
     await conn.execute('INSERT INTO threats (name, description) VALUES (?, ?)', t);
   }
 
-  // ── Seed Controls ─────────────────────────────────────────────────────────
+  // ── Seed Kontrol ─────────────────────────────────────────────────────────
   const controls = [
     ['Preventive Maintenance (3-Monthly)', 'Preventive', 15000000, 3, 'Active'],
     ['Asset Insurance Policy',             'Preventive', 25000000, 2, 'Active'],
@@ -276,7 +276,7 @@ async function run() {
     );
   }
 
-  // ── Seed Pivot: Asset-Vulnerability ──────────────────────────────────────
+  // ── Seed Pivot: Aset-Kerentanan ──────────────────────────────────────────
   const av = [
     [1,1,2],[2,1,2],[3,1,2],[4,1,2],
     [1,2,3],[5,2,3],[6,2,3],
@@ -293,7 +293,7 @@ async function run() {
     );
   }
 
-  // ── Seed Pivot: Vulnerability-Threat ─────────────────────────────────────
+  // ── Seed Pivot: Kerentanan-Ancaman ───────────────────────────────────────
   const vt = [
     [1,1,3],[2,1,3],[3,2,2],[3,5,2],
     [4,3,2],[5,6,2],[5,1,2],[6,4,2],
@@ -305,7 +305,7 @@ async function run() {
     );
   }
 
-  // ── Seed Pivot: Threat-Control ────────────────────────────────────────────
+  // ── Seed Pivot: Ancaman-Kontrol ──────────────────────────────────────────
   const tc = [
     [1,1,3],[1,2,3],[2,6,3],[2,5,2],
     [3,4,3],[3,7,2],[4,6,3],[4,3,3],
@@ -318,7 +318,7 @@ async function run() {
     );
   }
 
-  // ── Seed Maintenance ──────────────────────────────────────────────────────
+  // ── Seed Pemeliharaan ────────────────────────────────────────────────────
   const maint = [
     [1,  '2026-04-20','Pending',  'Medium','Mike Johnson','Quarterly AC filter cleaning and coolant check'],
     [2,  '2026-04-22','Pending',  'Low',   'Mike Johnson','Quarterly AC maintenance – Room 101'],

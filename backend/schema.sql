@@ -1,5 +1,5 @@
 -- ============================================================
---  Siladen Resort Engineering Risk Dashboard — Database Schema
+--  Siladen Resort Engineering Risk Dashboard — Skema Database
 --  Jalankan: mysql -u root -p < schema.sql
 -- ============================================================
 
@@ -9,7 +9,7 @@ CREATE DATABASE IF NOT EXISTS siladen_risk_db
 
 USE siladen_risk_db;
 
--- ── Users (Authentication) ───────────────────────────────────
+-- ── Pengguna (Autentikasi) ───────────────────────────────────
 CREATE TABLE IF NOT EXISTS users (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   name          VARCHAR(255) NOT NULL,
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS users (
   updated_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- ── Assets ───────────────────────────────────────────────────
+-- ── Aset ─────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS assets (
   id          INT AUTO_INCREMENT PRIMARY KEY,
   name        VARCHAR(255)                        NOT NULL,
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS assets (
   updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- ── Vulnerabilities ──────────────────────────────────────────
+-- ── Kerentanan ────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS vulnerabilities (
   id          INT AUTO_INCREMENT PRIMARY KEY,
   name        VARCHAR(255) NOT NULL,
@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS vulnerabilities (
   updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- ── Threats ──────────────────────────────────────────────────
+-- ── Ancaman ──────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS threats (
   id          INT AUTO_INCREMENT PRIMARY KEY,
   name        VARCHAR(255) NOT NULL,
@@ -52,49 +52,49 @@ CREATE TABLE IF NOT EXISTS threats (
   updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- ── Controls ─────────────────────────────────────────────────
+-- ── Kontrol ──────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS controls (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   name          VARCHAR(255)                        NOT NULL,
   type          ENUM('Preventive','Detective')       NOT NULL DEFAULT 'Preventive',
   cost          DECIMAL(18,2)                       NOT NULL DEFAULT 0,
-  effectiveness TINYINT                             NOT NULL DEFAULT 1 COMMENT '1=Low, 2=Medium, 3=High',
+  effectiveness TINYINT                             NOT NULL DEFAULT 1 COMMENT '1=Rendah, 2=Sedang, 3=Tinggi',
   status        ENUM('Active','Pending','Inactive')  NOT NULL DEFAULT 'Active',
   created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- ── Pivot: Asset ↔ Vulnerability ─────────────────────────────
+-- ── Pivot: Aset ↔ Kerentanan ─────────────────────────────────
 CREATE TABLE IF NOT EXISTS asset_vulnerabilities (
   asset_id         INT NOT NULL,
   vulnerability_id INT NOT NULL,
-  impact_scale     TINYINT NOT NULL DEFAULT 0 COMMENT '0=Not Relevant, 1=Low, 2=Medium, 3=High',
+  impact_scale     TINYINT NOT NULL DEFAULT 0 COMMENT '0=Tidak Relevan, 1=Rendah, 2=Sedang, 3=Tinggi',
   PRIMARY KEY (asset_id, vulnerability_id),
   FOREIGN KEY (asset_id)         REFERENCES assets(id)          ON DELETE CASCADE ON UPDATE CASCADE,
   FOREIGN KEY (vulnerability_id) REFERENCES vulnerabilities(id)  ON DELETE CASCADE ON UPDATE CASCADE
 );
 
--- ── Pivot: Vulnerability ↔ Threat ────────────────────────────
+-- ── Pivot: Kerentanan ↔ Ancaman ──────────────────────────────
 CREATE TABLE IF NOT EXISTS vulnerability_threats (
   vulnerability_id INT NOT NULL,
   threat_id        INT NOT NULL,
-  likelihood_scale TINYINT NOT NULL DEFAULT 0 COMMENT '0=Not Relevant, 1=Low, 2=Medium, 3=High',
+  likelihood_scale TINYINT NOT NULL DEFAULT 0 COMMENT '0=Tidak Relevan, 1=Rendah, 2=Sedang, 3=Tinggi',
   PRIMARY KEY (vulnerability_id, threat_id),
   FOREIGN KEY (vulnerability_id) REFERENCES vulnerabilities(id) ON DELETE CASCADE ON UPDATE CASCADE,
   FOREIGN KEY (threat_id)        REFERENCES threats(id)         ON DELETE CASCADE ON UPDATE CASCADE
 );
 
--- ── Pivot: Threat ↔ Control ──────────────────────────────────
+-- ── Pivot: Ancaman ↔ Kontrol ─────────────────────────────────
 CREATE TABLE IF NOT EXISTS threat_controls (
   threat_id        INT NOT NULL,
   control_id       INT NOT NULL,
-  mitigation_scale TINYINT DEFAULT 0 COMMENT '0=Not Relevant, 1=Low, 2=Medium, 3=High',
+  mitigation_scale TINYINT DEFAULT 0 COMMENT '0=Tidak Relevan, 1=Rendah, 2=Sedang, 3=Tinggi',
   PRIMARY KEY (threat_id, control_id),
   FOREIGN KEY (threat_id)  REFERENCES threats(id)  ON DELETE CASCADE ON UPDATE CASCADE,
   FOREIGN KEY (control_id) REFERENCES controls(id) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
--- ── Maintenance Schedules ─────────────────────────────────────
+-- ── Jadwal Pemeliharaan ──────────────────────────────────────
 CREATE TABLE IF NOT EXISTS maintenance_schedules (
   id                    INT AUTO_INCREMENT PRIMARY KEY,
   asset_id              INT,
@@ -112,7 +112,7 @@ CREATE TABLE IF NOT EXISTS maintenance_schedules (
   FOREIGN KEY (assigned_to_user_id) REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE
 );
 
--- ── Maintenance Evidence (foto bukti) ─────────────────────────
+-- ── Bukti Pemeliharaan (foto bukti) ──────────────────────────
 CREATE TABLE IF NOT EXISTS maintenance_evidence (
   id                        INT AUTO_INCREMENT PRIMARY KEY,
   maintenance_schedule_id   INT NOT NULL,
@@ -127,7 +127,7 @@ CREATE TABLE IF NOT EXISTS maintenance_evidence (
   FOREIGN KEY (uploaded_by_user_id) REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE
 );
 
--- ── Audit Logs ───────────────────────────────────────────────
+-- ── Log Audit ────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS audit_logs (
   id         INT AUTO_INCREMENT PRIMARY KEY,
   user       VARCHAR(255) NOT NULL,

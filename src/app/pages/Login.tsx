@@ -25,7 +25,7 @@ export const Login: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        {/* Logo & Branding */}
+        {/* Logo & Identitas */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl mb-4 shadow-lg">
             <Shield className="w-12 h-12 text-white" />
@@ -34,7 +34,7 @@ export const Login: React.FC = () => {
           <p className="text-gray-600">Engineering Risk Dashboard</p>
         </div>
 
-        {/* Login Form */}
+        {/* Form Login */}
         <div className="bg-white rounded-2xl shadow-xl p-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Sign In</h2>
 
@@ -84,7 +84,7 @@ export const Login: React.FC = () => {
             </button>
           </form>
 
-          {/* Demo Credentials */}
+          {/* Kredensial Demo */}
           <div className="mt-6 pt-6 border-t border-gray-200">
             <p className="text-sm font-semibold text-gray-700 mb-3">Demo Credentials:</p>
             <div className="space-y-2 text-sm">

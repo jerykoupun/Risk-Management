@@ -3,7 +3,7 @@ const router  = express.Router();
 const db      = require('../db');
 const { requireRole, requireAdmin } = require('../middleware/roleAuth');
 
-// GET /api/assets
+// Ambil daftar aset
 router.get('/', requireRole('admin', 'technician'), async (req, res) => {
   try {
     const [rows] = await db.execute(
@@ -15,7 +15,7 @@ router.get('/', requireRole('admin', 'technician'), async (req, res) => {
   }
 });
 
-// GET /api/assets/:id
+// Ambil aset berdasarkan ID
 router.get('/:id', requireRole('admin', 'technician'), async (req, res) => {
   try {
     const [rows] = await db.execute(
@@ -29,7 +29,7 @@ router.get('/:id', requireRole('admin', 'technician'), async (req, res) => {
   }
 });
 
-// POST /api/assets
+// Buat aset baru
 router.post('/', requireAdmin, async (req, res) => {
   const { name, category, type, unit_price, quantity } = req.body;
   if (!name) return res.status(400).json({ error: 'name is required' });
@@ -48,7 +48,7 @@ router.post('/', requireAdmin, async (req, res) => {
   }
 });
 
-// PUT /api/assets/:id
+// Perbarui aset berdasarkan ID
 router.put('/:id', requireAdmin, async (req, res) => {
   const { name, category, type, unit_price, quantity } = req.body;
   try {
@@ -73,7 +73,7 @@ router.put('/:id', requireAdmin, async (req, res) => {
   }
 });
 
-// DELETE /api/assets/:id
+// Hapus aset berdasarkan ID
 router.delete('/:id', requireAdmin, async (req, res) => {
   try {
     const [result] = await db.execute('DELETE FROM assets WHERE id = ?', [req.params.id]);

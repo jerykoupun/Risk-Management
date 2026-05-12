@@ -5,7 +5,7 @@ import {
   ArrowRight, Info, Table2,
 } from 'lucide-react';
 
-// ─── Type Definitions ─────────────────────────────────────────────────────────
+// ─── Definisi Tipe ────────────────────────────────────────────────────────────
 
 interface Column {
   name: string;
@@ -31,10 +31,10 @@ interface TableDef {
   columns: Column[];
 }
 
-// ─── Table Definitions ────────────────────────────────────────────────────────
+// ─── Definisi Tabel ───────────────────────────────────────────────────────────
 
 const tables: TableDef[] = [
-  // ── Entities ──────────────────────────────────────────────────────────────
+  // ── Entitas ───────────────────────────────────────────────────────────────
   {
     name: 'assets',
     label: 'Assets',
@@ -163,7 +163,7 @@ const tables: TableDef[] = [
       { name: 'timestamp', type: 'TIMESTAMP',    default: 'CURRENT_TIMESTAMP', comment: 'INDEX idx_timestamp' },
     ],
   },
-  // ── Pivot Tables ───────────────────────────────────────────────────────────
+  // ── Tabel Pivot ───────────────────────────────────────────────────────────
   {
     name: 'asset_vulnerabilities',
     label: 'asset_vulnerabilities',
@@ -208,7 +208,7 @@ const tables: TableDef[] = [
   },
 ];
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
+// ─── Fungsi Bantu ─────────────────────────────────────────────────────────────
 
 const typeColor = (type: string) => {
   if (type === 'INT' || type === 'TINYINT') return 'text-blue-600';
@@ -219,14 +219,14 @@ const typeColor = (type: string) => {
   return 'text-gray-600';
 };
 
-// ─── TableCard ────────────────────────────────────────────────────────────────
+// ─── Kartu Tabel ──────────────────────────────────────────────────────────────
 
 const TableCard: React.FC<{ table: TableDef }> = ({ table }) => {
   const [open, setOpen] = useState(true);
 
   return (
     <div className={`border rounded-xl overflow-hidden ${table.borderColor}`}>
-      {/* Header */}
+      {/* Bagian kepala */}
       <button
         onClick={() => setOpen(!open)}
         className={`w-full flex items-center gap-3 px-5 py-4 ${table.bgColor} hover:opacity-90 transition text-left`}
@@ -255,7 +255,7 @@ const TableCard: React.FC<{ table: TableDef }> = ({ table }) => {
         </div>
       </button>
 
-      {/* Description */}
+      {/* Deskripsi */}
       {open && (
         <div className="bg-white border-t border-gray-100">
           <div className={`px-5 py-2 text-xs text-gray-600 flex items-start gap-2 ${table.bgColor} border-b ${table.borderColor}`}>
@@ -263,7 +263,7 @@ const TableCard: React.FC<{ table: TableDef }> = ({ table }) => {
             {table.description}
           </div>
 
-          {/* Columns */}
+          {/* Kolom */}
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
@@ -278,7 +278,7 @@ const TableCard: React.FC<{ table: TableDef }> = ({ table }) => {
               <tbody className="divide-y divide-gray-100">
                 {table.columns.map((col) => (
                   <tr key={col.name} className="hover:bg-gray-50">
-                    {/* Column name */}
+                    {/* Nama kolom */}
                     <td className="px-4 py-2">
                       <div className="flex items-center gap-1.5">
                         {col.pk && (
@@ -303,7 +303,7 @@ const TableCard: React.FC<{ table: TableDef }> = ({ table }) => {
                       </div>
                     </td>
 
-                    {/* Type */}
+                    {/* Tipe */}
                     <td className="px-4 py-2">
                       <span className={`font-mono ${typeColor(col.type)}`}>{col.type}</span>
                       {col.enum && (
@@ -317,7 +317,7 @@ const TableCard: React.FC<{ table: TableDef }> = ({ table }) => {
                       )}
                     </td>
 
-                    {/* Attrs */}
+                    {/* Atribut */}
                     <td className="px-4 py-2">
                       <div className="flex flex-wrap gap-1">
                         {col.pk      && <Badge color="yellow">PK</Badge>}
@@ -328,7 +328,7 @@ const TableCard: React.FC<{ table: TableDef }> = ({ table }) => {
                       </div>
                     </td>
 
-                    {/* Default */}
+                    {/* Bawaan */}
                     <td className="px-4 py-2">
                       {col.default
                         ? <code className="text-gray-500 font-mono">{col.default}</code>
@@ -336,7 +336,7 @@ const TableCard: React.FC<{ table: TableDef }> = ({ table }) => {
                       }
                     </td>
 
-                    {/* Comment */}
+                    {/* Komentar */}
                     <td className="px-4 py-2 text-gray-500">
                       {col.fk
                         ? <span className="flex items-center gap-1">
@@ -374,7 +374,7 @@ const Badge: React.FC<{ color: string; children: React.ReactNode; title?: string
   );
 };
 
-// ─── ERD Flow ─────────────────────────────────────────────────────────────────
+// ─── Alur ERD ─────────────────────────────────────────────────────────────────
 
 const ERDFlow: React.FC = () => (
   <div className="bg-white rounded-xl border border-gray-200 p-5">
@@ -383,9 +383,9 @@ const ERDFlow: React.FC = () => (
       Alur Relasi Antar Tabel (ERD Ringkas)
     </h3>
 
-    {/* Flow diagram */}
+    {/* Diagram alur */}
     <div className="flex flex-col gap-4">
-      {/* Row 1: Entity tables */}
+      {/* Baris 1: tabel entitas */}
       <div className="flex items-center gap-2 flex-wrap">
         <Node color="blue"   label="assets"          sub="26 rows" />
         <Connector label="asset_vulnerabilities" sub="impact_scale 0-3" midColor="orange" />
@@ -396,7 +396,7 @@ const ERDFlow: React.FC = () => (
         <Node color="green"  label="controls"         sub="8 rows" />
       </div>
 
-      {/* Row 2: Supporting */}
+      {/* Baris 2: pendukung */}
       <div className="flex items-center gap-4 flex-wrap pt-2 border-t border-gray-100">
         <div className="flex items-center gap-2">
           <Node color="purple" label="maintenance_schedules" sub="asset_id FK" />
@@ -410,7 +410,7 @@ const ERDFlow: React.FC = () => (
       </div>
     </div>
 
-    {/* Legend */}
+    {/* Legenda */}
     <div className="mt-4 flex flex-wrap gap-4 text-xs text-gray-500 border-t border-gray-100 pt-3">
       <span className="flex items-center gap-1.5">
         <Key className="w-3 h-3 text-yellow-500" /> PK — Primary Key
@@ -462,7 +462,7 @@ const Connector: React.FC<{ label: string; sub: string; midColor: string }> = ({
   </div>
 );
 
-// ─── Main Page ────────────────────────────────────────────────────────────────
+// ─── Halaman Utama ────────────────────────────────────────────────────────────
 
 const entityTables  = tables.filter((t) => t.kind === 'entity');
 const pivotTables   = tables.filter((t) => t.kind === 'pivot');
@@ -477,7 +477,7 @@ export const DatabaseSchema: React.FC = () => {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
-      {/* Header */}
+      {/* Bagian kepala */}
       <div>
         <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
           <Database className="w-6 h-6 text-blue-600" />
@@ -489,7 +489,7 @@ export const DatabaseSchema: React.FC = () => {
         </p>
       </div>
 
-      {/* Summary cards */}
+      {/* Kartu ringkasan */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
           { label: 'Total Tabel', value: '9', icon: Table2, color: 'bg-blue-50 text-blue-700 border-blue-200' },
@@ -510,7 +510,7 @@ export const DatabaseSchema: React.FC = () => {
       {/* ERD */}
       <ERDFlow />
 
-      {/* Risk Matrix Explanation */}
+      {/* Penjelasan Matriks Risiko */}
       <div className="bg-white rounded-xl border border-gray-200 p-5">
         <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
           <Hash className="w-4 h-4 text-purple-500" />
@@ -552,7 +552,7 @@ export const DatabaseSchema: React.FC = () => {
         </div>
       </div>
 
-      {/* Table filter tabs */}
+      {/* Tab filter tabel */}
       <div>
         <div className="flex items-center gap-2 mb-4">
           <h2 className="font-bold text-gray-900 text-lg">Detail Tabel</h2>
@@ -580,7 +580,7 @@ export const DatabaseSchema: React.FC = () => {
         </div>
       </div>
 
-      {/* Setup command */}
+      {/* Perintah setup */}
       <div className="bg-gray-900 rounded-xl p-5">
         <p className="text-gray-400 text-xs mb-3 flex items-center gap-2">
           <Calendar className="w-3.5 h-3.5" />

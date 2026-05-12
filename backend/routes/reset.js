@@ -1,6 +1,6 @@
 /**
  * POST /api/reset
- * Hapus semua data dan jalankan ulang seed (admin only via auth token)
+ * Hapus semua data dan jalankan ulang seed (khusus admin via token auth)
  */
 const express = require('express');
 const router  = express.Router();
@@ -21,7 +21,7 @@ router.post('/', requireAdmin, async (req, res) => {
     await db.execute('DELETE FROM vulnerabilities');
     await db.execute('DELETE FROM assets');
 
-    // Reset AUTO_INCREMENT
+    // Atur ulang AUTO_INCREMENT
     for (const t of ['assets','vulnerabilities','threats','controls','maintenance_evidence','maintenance_schedules','audit_logs']) {
       await db.execute(`ALTER TABLE \`${t}\` AUTO_INCREMENT = 1`);
     }

@@ -48,7 +48,7 @@ export const Dashboard: React.FC = () => {
     maintenanceSchedules,
   } = useData();
 
-  // Calculate risk scores
+  // Hitung skor risiko
   const riskScores = useMemo(
     () => calculateRiskScores(assets, vulnerabilities, threats, assetVulnerabilities, vulnerabilityThreats),
     [assets, vulnerabilities, threats, assetVulnerabilities, vulnerabilityThreats]
@@ -57,13 +57,13 @@ export const Dashboard: React.FC = () => {
   const riskMatrixData = useMemo(() => getRiskMatrixData(riskScores), [riskScores]);
   const highRiskAssets = useMemo(() => getHighRiskAssets(riskScores), [riskScores]);
 
-  // Statistics
+  // Statistik
   const totalAssetValue = assets.reduce((sum, asset) => sum + (Number(asset.total_value) || 0), 0);
   const activeThreats = threats.length;
   const activeControls = controls.filter((c) => c.status === 'Active').length;
   const highRiskCount = riskScores.filter((r) => r.risk_level === 'High').length;
 
-  // Chart data
+  // Data grafik
   const comparisonData = [
     { name: 'Assets', value: assets.length, fill: '#3b82f6' },
     { name: 'Vulnerabilities', value: vulnerabilities.length, fill: '#f59e0b' },
@@ -99,10 +99,10 @@ export const Dashboard: React.FC = () => {
         }
       });
       
-      const imgWidth = 210; // A4 width in mm
-      const pageHeight = 297; // A4 height in mm
+      const imgWidth = 210; // Lebar A4 dalam mm
+      const pageHeight = 297; // Tinggi A4 dalam mm
       
-      // Calculate height based on the DOM element's actual dimensions
+      // Hitung tinggi berdasarkan dimensi aktual elemen DOM
       const imgHeight = (reportRef.current.offsetHeight * imgWidth) / reportRef.current.offsetWidth;
       let heightLeft = imgHeight;
       let position = 0;
@@ -128,7 +128,7 @@ export const Dashboard: React.FC = () => {
   };
 
   if (!isAdmin) {
-    // Technician Dashboard
+    // Dashboard Teknisi
     return (
       <div>
         <div className="mb-6">
@@ -136,7 +136,7 @@ export const Dashboard: React.FC = () => {
           <p className="text-gray-600 mt-1">Welcome back, {user?.name}</p>
         </div>
 
-        {/* High-Risk Asset Alerts */}
+        {/* Peringatan Aset Berisiko Tinggi */}
         <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
             <AlertTriangle className="w-6 h-6 text-red-500" />
@@ -178,7 +178,7 @@ export const Dashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Upcoming Maintenance */}
+        {/* Pemeliharaan Mendatang */}
         <div className="bg-white rounded-lg shadow-lg p-6">
           <h2 className="text-xl font-bold text-gray-900 mb-4">Upcoming Maintenance Tasks</h2>
           <div className="space-y-3">
@@ -214,7 +214,7 @@ export const Dashboard: React.FC = () => {
     );
   }
 
-  // Admin Dashboard
+  // Dashboard Admin
   return (
     <div ref={reportRef}>
       <div className="mb-6 flex items-center justify-between">
@@ -233,7 +233,7 @@ export const Dashboard: React.FC = () => {
         </button>
       </div>
 
-      {/* Statistic Cards */}
+      {/* Kartu Statistik */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <div className="bg-white rounded-lg shadow-lg p-6">
           <div className="flex items-center justify-between">
@@ -284,9 +284,9 @@ export const Dashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Charts Row */}
+      {/* Baris Grafik */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        {/* Comparison Chart */}
+        {/* Grafik Perbandingan */}
         <div className="bg-white rounded-lg shadow-lg p-6">
           <h2 className="text-xl font-bold text-gray-900 mb-4">Entity Comparison</h2>
           <ResponsiveContainer width="100%" height={300}>
@@ -301,7 +301,7 @@ export const Dashboard: React.FC = () => {
           </ResponsiveContainer>
         </div>
 
-        {/* Category Breakdown */}
+        {/* Rincian Kategori */}
         <div className="bg-white rounded-lg shadow-lg p-6">
           <h2 className="text-xl font-bold text-gray-900 mb-4">Assets by Category</h2>
           <ResponsiveContainer width="100%" height={300}>
@@ -328,7 +328,7 @@ export const Dashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* 3x3 Risk Matrix Heatmap */}
+      {/* Peta Panas Matriks Risiko 3x3 */}
       <div className="bg-white rounded-lg shadow-lg p-6">
         <div className="flex items-center gap-3 mb-6">
           <AlertCircle className="w-6 h-6 text-orange-500" />
@@ -337,19 +337,19 @@ export const Dashboard: React.FC = () => {
 
         <div className="overflow-x-auto">
           <div className="inline-block min-w-full">
-            {/* Matrix */}
+            {/* Matriks */}
             <div className="flex items-center">
-              {/* Y-axis label */}
+              {/* Label sumbu Y */}
               <div className="flex flex-col items-center justify-center mr-4">
                 <div className="transform -rotate-90 whitespace-nowrap font-semibold text-gray-700">
                   Impact (Asset Vulnerability)
                 </div>
               </div>
 
-              {/* Matrix grid */}
+              {/* Grid matriks */}
               <div>
                 <div className="grid grid-cols-3 gap-2 mb-2">
-                  {/* Row 3 (High Impact) */}
+                  {/* Baris 3 (Dampak Tinggi) */}
                   {[1, 2, 3].map((likelihood) => {
                     const count = riskMatrixData[`${likelihood}-3` as keyof typeof riskMatrixData];
                     const colorClass = getRiskMatrixColor(likelihood, 3);
@@ -365,7 +365,7 @@ export const Dashboard: React.FC = () => {
                   })}
                 </div>
                 <div className="grid grid-cols-3 gap-2 mb-2">
-                  {/* Row 2 (Medium Impact) */}
+                  {/* Baris 2 (Dampak Sedang) */}
                   {[1, 2, 3].map((likelihood) => {
                     const count = riskMatrixData[`${likelihood}-2` as keyof typeof riskMatrixData];
                     const colorClass = getRiskMatrixColor(likelihood, 2);
@@ -381,7 +381,7 @@ export const Dashboard: React.FC = () => {
                   })}
                 </div>
                 <div className="grid grid-cols-3 gap-2 mb-4">
-                  {/* Row 1 (Low Impact) */}
+                  {/* Baris 1 (Dampak Rendah) */}
                   {[1, 2, 3].map((likelihood) => {
                     const count = riskMatrixData[`${likelihood}-1` as keyof typeof riskMatrixData];
                     const colorClass = getRiskMatrixColor(likelihood, 1);
@@ -397,12 +397,12 @@ export const Dashboard: React.FC = () => {
                   })}
                 </div>
 
-                {/* X-axis label */}
+                {/* Label sumbu X */}
                 <div className="text-center font-semibold text-gray-700 mt-2">
                   Likelihood (Vulnerability-Threat)
                 </div>
 
-                {/* X-axis values */}
+                {/* Nilai sumbu X */}
                 <div className="grid grid-cols-3 gap-2 mt-2 text-center">
                   <div className="text-sm text-gray-600">Low (1)</div>
                   <div className="text-sm text-gray-600">Medium (2)</div>
@@ -411,7 +411,7 @@ export const Dashboard: React.FC = () => {
               </div>
             </div>
 
-            {/* Legend */}
+            {/* Legenda */}
             <div className="mt-6 flex items-center gap-6 justify-center">
               <div className="flex items-center gap-2">
                 <div className="w-6 h-6 bg-green-500 rounded"></div>

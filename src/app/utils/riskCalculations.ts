@@ -8,11 +8,11 @@ import {
 } from '../types';
 
 /**
- * Calculate Risk Score = Likelihood × Impact
- * Risk Level:
- * - 1-2: Low (Green)
- * - 3-4: Medium (Yellow)
- * - 6-9: High (Red)
+ * Hitung Skor Risiko = Kemungkinan × Dampak
+ * Level Risiko:
+ * - 1-2: Rendah (Hijau)
+ * - 3-4: Sedang (Kuning)
+ * - 6-9: Tinggi (Merah)
  */
 export const calculateRiskScores = (
   assets: Asset[],
@@ -23,14 +23,14 @@ export const calculateRiskScores = (
 ): RiskScore[] => {
   const riskScores: RiskScore[] = [];
 
-  // For each asset-vulnerability mapping
+  // Untuk setiap pemetaan aset-kerentanan
   assetVulnerabilities.forEach((av) => {
     const asset = assets.find((a) => a.id === av.asset_id);
     const vulnerability = vulnerabilities.find((v) => v.id === av.vulnerability_id);
 
     if (!asset || !vulnerability) return;
 
-    // Find all threats linked to this vulnerability
+    // Cari semua ancaman yang terhubung ke kerentanan ini
     const linkedThreats = vulnerabilityThreats.filter((vt) => vt.vulnerability_id === av.vulnerability_id);
 
     linkedThreats.forEach((vt) => {
@@ -65,8 +65,8 @@ export const calculateRiskScores = (
 };
 
 /**
- * Get risk matrix data (3x3 grid)
- * Returns count of risks in each cell
+ * Ambil data matriks risiko (grid 3x3)
+ * Mengembalikan jumlah risiko di setiap sel
  */
 export const getRiskMatrixData = (riskScores: RiskScore[]) => {
   const matrix = {
@@ -84,7 +84,7 @@ export const getRiskMatrixData = (riskScores: RiskScore[]) => {
 };
 
 /**
- * Get color for risk matrix cell
+ * Ambil warna untuk sel matriks risiko
  */
 export const getRiskMatrixColor = (likelihood: number, impact: number): string => {
   const score = likelihood * impact;
@@ -94,7 +94,7 @@ export const getRiskMatrixColor = (likelihood: number, impact: number): string =
 };
 
 /**
- * Get high-risk assets (for Technician dashboard)
+ * Ambil aset berisiko tinggi (untuk dashboard Teknisi)
  */
 export const getHighRiskAssets = (riskScores: RiskScore[]): { assetId: number; assetName: string; maxRisk: number }[] => {
   const assetRiskMap = new Map<number, { name: string; maxRisk: number }>();
@@ -115,12 +115,12 @@ export const getHighRiskAssets = (riskScores: RiskScore[]): { assetId: number; a
       assetName: data.name,
       maxRisk: data.maxRisk,
     }))
-    .filter((item) => item.maxRisk >= 3) // Medium or High risk
+    .filter((item) => item.maxRisk >= 3) // Risiko sedang atau tinggi
     .sort((a, b) => b.maxRisk - a.maxRisk);
 };
 
 /**
- * Format currency in IDR (Rupiah)
+ * Format mata uang dalam IDR (Rupiah)
  */
 export const formatCurrency = (amount: number): string => {
   const safeAmount = Number.isFinite(Number(amount)) ? Number(amount) : 0;
